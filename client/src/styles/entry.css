@@ -1,0 +1,283 @@
+
+/* =========================
+   NEW ENTRY PAGE
+========================= */
+
+.new-entry-page {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-muted);
+  font-size: 12px;
+  margin-bottom: 35px;
+}
+
+.back-link:hover {
+  color: var(--color-orient);
+}
+
+.new-entry-header {
+  margin-bottom: 35px;
+}
+
+.new-entry-header h2 {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 400;
+  margin-top: 10px;
+}
+
+.new-entry-header p {
+  color: var(--color-muted);
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.entry-form {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 35px;
+}
+
+.form-section {
+  position: relative;
+  margin-bottom: 35px;
+}
+
+.form-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--color-orient);
+}
+
+.form-description {
+  font-size: 12px;
+  color: var(--color-muted);
+  margin: 7px 0 16px;
+}
+
+.song-search,
+.date-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-muted);
+}
+
+.song-search:focus-within,
+.date-input:focus-within {
+  border-color: var(--color-breaker-bay);
+}
+
+.song-search input,
+.date-input input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 12px;
+}
+
+.song-results {
+  margin-top: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.song-result {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 11px;
+  border: none;
+  background: var(--color-surface);
+  text-align: left;
+  color: var(--color-text);
+}
+
+.song-result:hover {
+  background: var(--color-background);
+}
+
+.song-result img,
+.selected-song img {
+  width: 46px;
+  height: 46px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.song-result span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.song-result strong {
+  font-size: 12px;
+}
+
+.song-result small {
+  color: var(--color-muted);
+  font-size: 10px;
+}
+
+.song-result > svg {
+  color: var(--color-muted);
+}
+
+.no-results {
+  padding: 16px;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.selected-song {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px;
+  background: var(--color-background);
+  border-radius: var(--radius-md);
+}
+
+.selected-song div {
+  flex: 1;
+}
+
+.selected-song h4 {
+  font-size: 13px;
+}
+
+.selected-song p {
+  font-size: 11px;
+  color: var(--color-muted);
+}
+
+.change-song {
+  border: none;
+  background: transparent;
+  color: var(--color-orient);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.form-section textarea {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 15px;
+  outline: none;
+  color: var(--color-text);
+  background: var(--color-background);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.form-section textarea:focus {
+  border-color: var(--color-breaker-bay);
+}
+
+.form-section textarea::placeholder {
+  color: #A39D94;
+}
+
+.character-count {
+  display: block;
+  text-align: right;
+  font-size: 10px;
+  color: var(--color-muted);
+  margin-top: 6px;
+}
+
+.mood-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.mood-option {
+  padding: 9px 15px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 11px;
+  transition: 0.2s ease;
+}
+
+.mood-option:hover {
+  border-color: var(--color-breaker-bay);
+  color: var(--color-orient);
+}
+
+.mood-option.selected {
+  background: #E5F0F2;
+  border-color: var(--color-orient);
+  color: var(--color-orient);
+  font-weight: 600;
+}
+
+.date-input {
+  max-width: 280px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 15px;
+  border-top: 1px solid var(--color-border);
+}
+
+.save-entry-button {
+  padding: 13px 25px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--color-trinidad);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.save-entry-button:hover {
+  background: var(--color-tabasco);
+}
+
+@media (max-width: 600px) {
+  .entry-form {
+    padding: 22px 17px;
+  }
+
+  .new-entry-header h2 {
+    font-size: 25px;
+  }
+
+  .selected-song {
+    flex-wrap: wrap;
+  }
+
+  .form-actions {
+    justify-content: stretch;
+  }
+
+  .save-entry-button {
+    width: 100%;
+  }
+}

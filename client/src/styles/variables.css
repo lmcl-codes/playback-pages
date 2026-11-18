@@ -1,0 +1,29 @@
+
+:root {
+  /* FONTS */
+  --font-heading: "Special Gothic Expanded One", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  /* BRAND COLORS */
+  --color-orient: #026884;
+  --color-sisal: #D9CCBA;
+  --color-breaker-bay: #5FA0A6;
+  --color-trinidad: #E1440A;
+  --color-tabasco: #9B2F15;
+
+  /* SUPPORTING COLORS */
+  --color-background: #F8F6F1;
+  --color-text: #302F2B;
+  --color-surface: #FFFFFF;
+  --color-muted: #77736D;
+  --color-border: #E8E2D9;
+
+  /* BORDER RADIUS */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* SHADOWS */
+  --shadow-soft: 0 4px 16px rgba(48, 47, 43, 0.06);
+}
