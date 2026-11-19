@@ -312,3 +312,42 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+/* Collection Selection */
+
+.collection-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.collection-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.collection-option:has(input:checked) {
+  background: rgba(95, 160, 166, 0.12);
+  border-color: var(--color-breaker-bay);
+}
+
+.collection-option input {
+  accent-color: var(--color-orient);
+  cursor: pointer;
+}
+
+.collection-hint {
+  color: var(--color-muted);
+  font-size: 13px;
+  margin-top: 12px;
+}

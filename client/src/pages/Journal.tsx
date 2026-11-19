@@ -69,7 +69,6 @@ function Journal({ entries, onDeleteEntry, onUpdateEntry }: JournalProps) {
       <header className="page-header">
         <div>
           <h2>My Journal</h2>
-          <p>Every song holds a story worth remembering.</p>
         </div>
 
         <button

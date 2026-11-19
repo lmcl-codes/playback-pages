@@ -12,6 +12,8 @@ import "./styles/layout.css";
 import "./styles/entry.css";
 import "./styles/journal.css";
 import type { Collection } from "./types/Collection";
+import Collections from "./pages/Collections";
+
 
 function App() {
   const [entries, setEntries] = useState<JournalEntry[]>(() => {
@@ -72,7 +74,7 @@ function App() {
           <Routes>
             <Route
               path="/"
-              element={<Dashboard entries={entries} />}
+              element={<Dashboard entries={entries} collections={collections} />}
             />
 
             <Route
@@ -88,15 +90,22 @@ function App() {
 
             <Route
               path="/journal/new"
-              element={<NewEntry setEntries={setEntries} />}
+              element={
+                <NewEntry
+                  setEntries={setEntries}
+                  collections={collections}
+                />
+              }
             />
 
             <Route
               path="/collections"
               element={
-                <PlaceholderPage
-                  title="My Collections"
-                  description="Organize your memories into collections that mean something to you."
+                <Collections
+                  collections={collections}
+                  setCollections={setCollections}
+                  entries={entries}
+                  setEntries={setEntries}
                 />
               }
             />

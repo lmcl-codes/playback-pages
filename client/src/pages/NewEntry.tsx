@@ -3,6 +3,7 @@ import { ArrowLeft, Search, Music2, CalendarDays } from "lucide-react";
 import type { Dispatch, SetStateAction } from "react";
 import type { JournalEntry } from "../types/JournalEntry";
 import { useNavigate } from "react-router-dom";
+import type { Collection } from "../types/Collection";
 
 const sampleSongs = [
   {
@@ -41,9 +42,10 @@ const moods = [
 
 type NewEntryProps = {
   setEntries: Dispatch<SetStateAction<JournalEntry[]>>;
+  collections: Collection[];
 };
 
-function NewEntry({ setEntries }: NewEntryProps) {
+function NewEntry({ setEntries, collections }: NewEntryProps) {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [selectedSong, setSelectedSong] = useState<(typeof sampleSongs)[number] | null>(null);
@@ -57,6 +59,7 @@ function NewEntry({ setEntries }: NewEntryProps) {
     date: "",
   });
   const [isSaving, setIsSaving] = useState(false);
+  const [selectedCollections, setSelectedCollections] = useState<number[]>([]);
 
   const filteredSongs = sampleSongs.filter((song) =>
     `${song.title} ${song.artist}`.toLowerCase().includes(search.toLowerCase())
@@ -90,6 +93,7 @@ function NewEntry({ setEntries }: NewEntryProps) {
       mood,
       date: memoryDate,
       reflection: reflection.trim(),
+      collectionIds: selectedCollections,
     };
 
     setEntries((prevEntries) => [newEntry, ...prevEntries]);
@@ -258,6 +262,44 @@ function NewEntry({ setEntries }: NewEntryProps) {
             />
           </div>
           {errors.date && <p className="field-error">{errors.date}</p>}
+        </section>
+
+        <section className="form-section">
+          <div className="section-label">
+            <h3>Add to Collections</h3>
+            <p>Organize this song into one or more collections.</p>
+          </div>
+
+          {collections.length > 0 ? (
+            <div className="collection-options">
+              {collections.map((collection) => (
+                <label key={collection.id} className="collection-option">
+                  <input
+                    type="checkbox"
+                    checked={selectedCollections.includes(collection.id)}
+                    onChange={(e) => {
+                      if (e.target.checked) {
+                        setSelectedCollections((prev) => [
+                          ...prev,
+                          collection.id,
+                        ]);
+                      } else {
+                        setSelectedCollections((prev) =>
+                          prev.filter((id) => id !== collection.id)
+                        );
+                      }
+                    }}
+                  />
+
+                  <span>{collection.name}</span>
+                </label>
+              ))}
+            </div>
+          ) : (
+            <p className="collection-hint">
+              You haven't created any collections yet.
+            </p>
+          )}
         </section>
 
         <div className="form-actions">

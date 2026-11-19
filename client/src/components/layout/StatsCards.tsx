@@ -1,16 +1,17 @@
-
 import {
   BookOpen,
   Library,
   Heart,
 } from "lucide-react";
 import type { JournalEntry } from "../../types/JournalEntry";
+import type { Collection } from "../../types/Collection";
 
 type StatsCardsProps = {
   entries: JournalEntry[];
+  collections: Collection[];
 };
 
-function StatsCards({ entries }: StatsCardsProps) {
+function StatsCards({ entries, collections }: StatsCardsProps) {
   const moodCounts = entries.reduce<Record<string, number>>(
     (counts, entry) => {
       counts[entry.mood] = (counts[entry.mood] || 0) + 1;
@@ -33,7 +34,7 @@ function StatsCards({ entries }: StatsCardsProps) {
     },
     {
       label: "Collections",
-      value: "00",
+      value: String(collections.length).padStart(2, "0"),
       description: "Your personal playlists",
       icon: Library,
       color: "trinidad",

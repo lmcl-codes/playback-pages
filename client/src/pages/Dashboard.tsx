@@ -3,12 +3,14 @@ import StatsCards from "../components/layout/StatsCards";
 import RecentEntries from "../components/layout/RecentEntries";
 import { useNavigate } from "react-router-dom";
 import type { JournalEntry } from "../types/JournalEntry";
+import type { Collection } from "../types/Collection";
 
 type DashboardProps = {
   entries: JournalEntry[];
+  collections: Collection[];
 };
 
-function Dashboard({ entries }: DashboardProps) {
+function Dashboard({ entries, collections }: DashboardProps) {
   const navigate = useNavigate();
   const currentHour = new Date().getHours();
   const greeting =
@@ -61,7 +63,7 @@ function Dashboard({ entries }: DashboardProps) {
         )}
       </section>
 
-      <StatsCards entries={entries} />
+      <StatsCards entries={entries} collections={collections}/>
 
       <RecentEntries entries={entries} />
     </main>

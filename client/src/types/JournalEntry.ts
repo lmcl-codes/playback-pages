@@ -7,4 +7,5 @@ export type JournalEntry = {
   mood: string;
   date: string;
   reflection: string;
+  collectionIds?: number[];
 };
