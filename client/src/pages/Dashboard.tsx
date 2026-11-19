@@ -2,14 +2,27 @@
 import StatsCards from "../components/layout/StatsCards";
 import RecentEntries from "../components/layout/RecentEntries";
 import { useNavigate } from "react-router-dom";
+import type { JournalEntry } from "../types/JournalEntry";
 
-function Dashboard() {
+type DashboardProps = {
+  entries: JournalEntry[];
+};
+
+function Dashboard({ entries }: DashboardProps) {
   const navigate = useNavigate();
+  const currentHour = new Date().getHours();
+  const greeting =
+    currentHour < 12
+      ? "Good morning!"
+      : currentHour < 18
+        ? "Good afternoon!"
+        : "Good evening!";
+
   return (
     <main className="dashboard">
       <header className="page-header">
         <div>
-          <h2>Good evening!</h2>
+          <h2>{greeting}</h2>
           <p>Every song has a story. Let's keep yours.</p>
         </div>
 
@@ -22,16 +35,35 @@ function Dashboard() {
       </header>
 
       <section className="welcome-section">
-        <h3>Your life, in songs.</h3>
-        <p>
-          Keep track of the music that reminds you of people,
-          places, feelings, and everything in between.
-        </p>
+        {entries.length === 0 ? (
+          <>
+            <h3>Your story starts here</h3>
+            <p>
+              Every meaningful song deserves a page.<br></br>
+              Start documenting the music behind your memories.
+            </p>
+
+            <button
+              className="primary-button"
+              onClick={() => navigate("/journal/new")}
+            >
+              Write your first entry
+            </button>
+          </>
+        ) : (
+          <>
+            <h3>Your life, in songs.</h3>
+            <p>
+              Keep track of the music that reminds you of people,
+              places, feelings, and everything in between.
+            </p>
+          </>
+        )}
       </section>
 
-      <StatsCards />
+      <StatsCards entries={entries} />
 
-      <RecentEntries />
+      <RecentEntries entries={entries} />
     </main>
   );
 }

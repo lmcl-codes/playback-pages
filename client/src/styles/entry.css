@@ -281,3 +281,34 @@
     width: 100%;
   }
 }
+
+.form-errors {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  background-color: #FCEBE7;
+  border: 1px solid #E8B8AA;
+  border-radius: var(--radius-sm);
+}
+
+.form-errors p {
+  color: var(--color-tabasco);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.form-errors p + p {
+  margin-top: 4px;
+}
+
+.field-error {
+  color: var(--color-tabasco);
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+.save-entry-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

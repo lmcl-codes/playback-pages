@@ -1,7 +1,7 @@
 
-import { useState } from "react";
-import { Search, Plus, Music2, CalendarDays, Trash2, Pencil, X } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Search, Plus, Music2, CalendarDays, Trash2, Pencil, X, Eye } from "lucide-react";
+import { useNavigate, useLocation } from "react-router-dom";
 import type { JournalEntry } from "../types/JournalEntry";
 
 
@@ -25,10 +25,26 @@ type JournalProps = {
 
 function Journal({ entries, onDeleteEntry, onUpdateEntry }: JournalProps) {
   const navigate = useNavigate();
-
+  const location = useLocation();
   const [search, setSearch] = useState("");
   const [selectedMood, setSelectedMood] = useState("All");
   const [editingEntry, setEditingEntry] = useState<JournalEntry | null>(null);
+  const [showSuccess, setShowSuccess] = useState(false);
+  const [viewingEntry, setViewingEntry] = useState<JournalEntry | null>(null);
+
+  useEffect(() => {
+    if (location.state?.success) {
+      setShowSuccess(true);
+
+      window.history.replaceState({}, document.title);
+
+      const timeout = setTimeout(() => {
+        setShowSuccess(false);
+      }, 3000);
+
+      return () => clearTimeout(timeout);
+    }
+  }, [location.state]);
 
   const filteredEntries = entries.filter((entry) => {
     const matchesSearch =
@@ -44,6 +60,12 @@ function Journal({ entries, onDeleteEntry, onUpdateEntry }: JournalProps) {
 
   return (
     <main className="journal-page">
+      {showSuccess && (
+        <div className="success-toast">
+          <span>✓</span>
+          Your memory has been saved successfully!
+        </div>
+      )}
       <header className="page-header">
         <div>
           <h2>My Journal</h2>
@@ -125,6 +147,14 @@ function Journal({ entries, onDeleteEntry, onUpdateEntry }: JournalProps) {
                   </span>
 
                   <div className="journal-card-actions">
+                    <button
+                      className="view-button"
+                      onClick={() => setViewingEntry(entry)}
+                      aria-label={`View ${entry.title}`}
+                    >
+                      <Eye size={15} />
+                    </button>
+                    
                     <button
                       className="delete-button"
                       onClick={() => {
@@ -254,6 +284,80 @@ function Journal({ entries, onDeleteEntry, onUpdateEntry }: JournalProps) {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+      {viewingEntry && (
+        <div
+          className="modal-overlay"
+          onClick={() => setViewingEntry(null)}
+        >
+          <div
+            className="view-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="view-modal-header">
+              <h2>Your Memory</h2>
+
+              <button
+                className="modal-close-button"
+                onClick={() => setViewingEntry(null)}
+                aria-label="Close details"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <div className="view-modal-content">
+              <img
+                className="view-modal-artwork"
+                src={viewingEntry.artwork}
+                alt={`${viewingEntry.album} artwork`}
+              />
+
+              <div className="view-modal-song">
+                <h3>{viewingEntry.title}</h3>
+                <p>
+                  {viewingEntry.artist} · {viewingEntry.album}
+                </p>
+              </div>
+
+              <div className="view-modal-meta">
+                <span>
+                  <CalendarDays size={15} />
+                  {viewingEntry.date}
+                </span>
+
+                <span className="view-modal-mood">
+                  {viewingEntry.mood}
+                </span>
+              </div>
+
+              <div className="view-modal-reflection">
+                <label>YOUR REFLECTION</label>
+                <p>{viewingEntry.reflection}</p>
+              </div>
+            </div>
+
+            <div className="view-modal-actions">
+              <button
+                className="cancel-button"
+                onClick={() => setViewingEntry(null)}
+              >
+                Close
+              </button>
+
+              <button
+                className="primary-button"
+                onClick={() => {
+                  setEditingEntry(viewingEntry);
+                  setViewingEntry(null);
+                }}
+              >
+                <Pencil size={15} />
+                Edit Entry
+              </button>
+            </div>
           </div>
         </div>
       )}

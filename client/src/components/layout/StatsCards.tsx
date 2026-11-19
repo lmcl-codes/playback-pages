@@ -4,32 +4,49 @@ import {
   Library,
   Heart,
 } from "lucide-react";
+import type { JournalEntry } from "../../types/JournalEntry";
 
-const stats = [
-  {
-    label: "Songs Journaled",
-    value: "24",
-    description: "Little moments captured",
-    icon: BookOpen,
-    color: "orient",
-  },
-  {
-    label: "Collections",
-    value: "06",
-    description: "Your personal playlists",
-    icon: Library,
-    color: "trinidad",
-  },
-  {
-    label: "Favorite Mood",
-    value: "Nostalgic",
-    description: "Your most common feeling",
-    icon: Heart,
-    color: "tabasco",
-  },
-];
+type StatsCardsProps = {
+  entries: JournalEntry[];
+};
 
-function StatsCards() {
+function StatsCards({ entries }: StatsCardsProps) {
+  const moodCounts = entries.reduce<Record<string, number>>(
+    (counts, entry) => {
+      counts[entry.mood] = (counts[entry.mood] || 0) + 1;
+      return counts;
+    },
+    {}
+  );
+
+  const favoriteMood = Object.entries(moodCounts).sort(
+    (a, b) => b[1] - a[1]
+  )[0]?.[0] || "—";
+
+  const stats = [
+    {
+      label: "Songs Journaled",
+      value: String(entries.length).padStart(2, "0"),
+      description: "Little moments captured",
+      icon: BookOpen,
+      color: "orient",
+    },
+    {
+      label: "Collections",
+      value: "00",
+      description: "Your personal playlists",
+      icon: Library,
+      color: "trinidad",
+    },
+    {
+      label: "Favorite Mood",
+      value: favoriteMood,
+      description: "Your most common feeling",
+      icon: Heart,
+      color: "tabasco",
+    },
+  ];
+
   return (
     <section className="stats-grid">
       {stats.map((stat) => {

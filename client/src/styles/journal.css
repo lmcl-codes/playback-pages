@@ -364,3 +364,231 @@
   color: var(--color-orient);
   border-color: var(--color-orient);
 }
+
+.success-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  background-color: #E8F3ED;
+  border: 1px solid #B8D8C5;
+  border-radius: var(--radius-md);
+  color: #276344;
+  font-size: 14px;
+  font-weight: 600;
+  animation: toast-appear 0.3s ease;
+}
+
+.success-toast span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background-color: #276344;
+  color: white;
+  border-radius: 50%;
+  font-size: 13px;
+}
+
+@keyframes toast-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-sisal);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.view-button:hover {
+  background-color: var(--color-breaker-bay);
+  color: white;
+}
+
+/* Journal Entry Details Modal */
+
+.view-modal {
+  background-color: var(--color-surface);
+  width: 100%;
+  max-width: 520px;
+  max-height: 85vh;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-soft);
+  animation: toast-appear 0.25s ease;
+}
+
+.view-modal {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-sisal) transparent;
+}
+
+.view-modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.view-modal::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 16px;
+}
+
+.view-modal::-webkit-scrollbar-thumb {
+  background-color: var(--color-sisal);
+  border-radius: var(--radius-pill);
+}
+
+.view-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.view-modal-header h2 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  color: var(--color-text);
+}
+
+.view-modal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.view-modal-artwork {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 20px;
+}
+
+.view-modal-song {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.view-modal-song h3 {
+  font-size: 22px;
+  color: var(--color-text);
+  margin-bottom: 5px;
+}
+
+.view-modal-song p {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.view-modal-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.view-modal-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.view-modal-mood {
+  background-color: var(--color-sisal);
+  color: var(--color-text) !important;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.view-modal-reflection {
+  width: 100%;
+  padding: 20px;
+  background-color: var(--color-background);
+  border-radius: var(--radius-md);
+}
+
+.view-modal-reflection label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--color-orient);
+  margin-bottom: 12px;
+}
+
+.view-modal-reflection p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--color-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.view-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+@media (max-width: 480px) {
+  .view-modal {
+    padding: 20px;
+  }
+
+  .view-modal-artwork {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+.view-modal::-webkit-scrollbar-button:single-button {
+  display: none;
+  width: 0;
+  height: 0;
+  background: transparent;
+}
+
+.view-modal::-webkit-scrollbar-button:start:decrement,
+.view-modal::-webkit-scrollbar-button:end:increment {
+  display: none;
+}
+
+.view-modal::-webkit-scrollbar-button:vertical:decrement,
+.view-modal::-webkit-scrollbar-button:vertical:increment {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.view-modal::-webkit-scrollbar-button:vertical:start:decrement,
+.view-modal::-webkit-scrollbar-button:vertical:end:increment {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}

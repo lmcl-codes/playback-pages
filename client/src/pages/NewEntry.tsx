@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { ArrowLeft, Search, Music2, CalendarDays } from "lucide-react";
 import type { Dispatch, SetStateAction } from "react";
@@ -51,31 +50,53 @@ function NewEntry({ setEntries }: NewEntryProps) {
   const [reflection, setReflection] = useState("");
   const [mood, setMood] = useState("");
   const [memoryDate, setMemoryDate] = useState("");
+  const [errors, setErrors] = useState({
+    song: "",
+    reflection: "",
+    mood: "",
+    date: "",
+  });
+  const [isSaving, setIsSaving] = useState(false);
 
   const filteredSongs = sampleSongs.filter((song) =>
     `${song.title} ${song.artist}`.toLowerCase().includes(search.toLowerCase())
   );
 
   const handleSave = () => {
-    if (!selectedSong || !reflection.trim() || !mood || !memoryDate) {
-      alert("Please complete all fields before saving.");
+    if (isSaving) return;
+    const newErrors = {
+      song: selectedSong ? "" : "Please select a song.",
+      reflection: reflection.trim()
+        ? ""
+        : "Please write your reflection.",
+      mood: mood ? "" : "Please select a mood.",
+      date: memoryDate ? "" : "Please select a memory date.",
+    };
+
+    setErrors(newErrors);
+
+    if (Object.values(newErrors).some((error) => error !== "")) {
       return;
     }
 
+    setIsSaving(true);
+
     const newEntry: JournalEntry = {
       id: Date.now(),
-      title: selectedSong.title,
-      artist: selectedSong.artist,
-      album: selectedSong.album,
-      artwork: selectedSong.artwork,
-      mood: mood,
+      title: selectedSong!.title,
+      artist: selectedSong!.artist,
+      album: selectedSong!.album,
+      artwork: selectedSong!.artwork,
+      mood,
       date: memoryDate,
       reflection: reflection.trim(),
     };
 
     setEntries((prevEntries) => [newEntry, ...prevEntries]);
 
-    navigate("/journal");
+    navigate("/journal", {
+      state: { success: true },
+    });
   };
 
   return (
@@ -109,7 +130,11 @@ function NewEntry({ setEntries }: NewEntryProps) {
               <button
                 type="button"
                 className="change-song"
-                onClick={() => setSelectedSong(null)}
+                onClick={() => {
+                  setSelectedSong(null);
+                  setSearch("");
+                  setErrors((prev) => ({ ...prev, song: "" }));
+                }}
               >
                 Change
               </button>
@@ -137,6 +162,7 @@ function NewEntry({ setEntries }: NewEntryProps) {
                         onClick={() => {
                           setSelectedSong(song);
                           setSearch("");
+                          setErrors((prev) => ({ ...prev, song: "" }));
                         }}
                       >
                         <img src={song.artwork} alt="" />
@@ -154,6 +180,7 @@ function NewEntry({ setEntries }: NewEntryProps) {
               )}
             </>
           )}
+          {errors.song && <p className="field-error">{errors.song}</p>}
         </section>
 
         <section className="form-section">
@@ -168,9 +195,18 @@ function NewEntry({ setEntries }: NewEntryProps) {
             id="reflection"
             placeholder="Write about the memory, the person, the feeling, or the moment this song brings back..."
             value={reflection}
-            onChange={(e) => setReflection(e.target.value)}
+            onChange={(e) => {
+              setReflection(e.target.value);
+
+              if (e.target.value.trim()) {
+                setErrors((prev) => ({ ...prev, reflection: "" }));
+              }
+            }}
             rows={6}
           />
+          {errors.reflection && (
+            <p className="field-error">{errors.reflection}</p>
+          )}
 
           <span className="character-count">
             {reflection.length} characters
@@ -189,12 +225,16 @@ function NewEntry({ setEntries }: NewEntryProps) {
                 type="button"
                 key={item}
                 className={`mood-option ${mood === item ? "selected" : ""}`}
-                onClick={() => setMood(item)}
+                onClick={() => {
+                  setMood(item);
+                  setErrors((prev) => ({ ...prev, mood: "" }));
+                }}
               >
                 {item}
               </button>
             ))}
           </div>
+          {errors.mood && <p className="field-error">{errors.mood}</p>}
         </section>
 
         <section className="form-section">
@@ -211,9 +251,13 @@ function NewEntry({ setEntries }: NewEntryProps) {
               id="memory-date"
               type="date"
               value={memoryDate}
-              onChange={(e) => setMemoryDate(e.target.value)}
+              onChange={(e) => {
+                setMemoryDate(e.target.value);
+                setErrors((prev) => ({ ...prev, date: "" }));
+              }}
             />
           </div>
+          {errors.date && <p className="field-error">{errors.date}</p>}
         </section>
 
         <div className="form-actions">
@@ -221,8 +265,9 @@ function NewEntry({ setEntries }: NewEntryProps) {
             type="button"
             className="save-entry-button"
             onClick={handleSave}
+            disabled={isSaving}
           >
-            Save this memory
+            {isSaving ? "Saving..." : "Save this memory"}
           </button>
         </div>
       </div>
