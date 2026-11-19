@@ -1,6 +1,9 @@
 
 import { useState } from "react";
 import { ArrowLeft, Search, Music2, CalendarDays } from "lucide-react";
+import type { Dispatch, SetStateAction } from "react";
+import type { JournalEntry } from "../types/JournalEntry";
+import { useNavigate } from "react-router-dom";
 
 const sampleSongs = [
   {
@@ -37,7 +40,12 @@ const moods = [
   "Other",
 ];
 
-function NewEntry() {
+type NewEntryProps = {
+  setEntries: Dispatch<SetStateAction<JournalEntry[]>>;
+};
+
+function NewEntry({ setEntries }: NewEntryProps) {
+  const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [selectedSong, setSelectedSong] = useState<(typeof sampleSongs)[number] | null>(null);
   const [reflection, setReflection] = useState("");
@@ -50,11 +58,24 @@ function NewEntry() {
 
   const handleSave = () => {
     if (!selectedSong || !reflection.trim() || !mood || !memoryDate) {
-      alert("Please complete all fields before saving your entry.");
+      alert("Please complete all fields before saving.");
       return;
     }
 
-    alert("Your journal entry is ready to be saved! Database integration is coming soon.");
+    const newEntry: JournalEntry = {
+      id: Date.now(),
+      title: selectedSong.title,
+      artist: selectedSong.artist,
+      album: selectedSong.album,
+      artwork: selectedSong.artwork,
+      mood: mood,
+      date: memoryDate,
+      reflection: reflection.trim(),
+    };
+
+    setEntries((prevEntries) => [newEntry, ...prevEntries]);
+
+    navigate("/journal");
   };
 
   return (
@@ -65,8 +86,7 @@ function NewEntry() {
       </a>
 
       <header className="new-entry-header">
-        <span className="eyebrow">A NEW PAGE IN YOUR STORY</span>
-        <h2>Write a new entry.</h2>
+        <h2>Write a new entry</h2>
         <p>Some songs deserve a place in your memories.</p>
       </header>
 

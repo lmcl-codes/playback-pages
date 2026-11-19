@@ -1,0 +1,366 @@
+
+/* =========================
+   JOURNAL PAGE
+========================= */
+
+.journal-page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.journal-toolbar {
+  margin: 30px 0 18px;
+}
+
+.journal-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 500px;
+  padding: 13px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-muted);
+}
+
+.journal-search:focus-within {
+  border-color: var(--color-breaker-bay);
+}
+
+.journal-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 12px;
+}
+
+.mood-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 30px;
+}
+
+.mood-filter {
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font-size: 11px;
+  transition: 0.2s ease;
+}
+
+.mood-filter:hover {
+  border-color: var(--color-breaker-bay);
+  color: var(--color-orient);
+}
+
+.mood-filter.active {
+  background: var(--color-orient);
+  border-color: var(--color-orient);
+  color: white;
+}
+
+.journal-results-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  color: var(--color-muted);
+  font-size: 11px;
+}
+
+.journal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.journal-card {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.journal-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-soft);
+}
+
+.journal-artwork {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  background: var(--color-sisal);
+}
+
+.journal-artwork img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.artwork-mood {
+  position: absolute;
+  bottom: 13px;
+  left: 13px;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-tabasco);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.journal-card-content {
+  padding: 20px;
+}
+
+.journal-date {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-muted);
+  font-size: 10px;
+}
+
+.journal-card-content h3 {
+  margin-top: 12px;
+  font-size: 17px;
+}
+
+.journal-artist {
+  color: var(--color-muted);
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.journal-reflection {
+  margin-top: 17px;
+  color: #68645E;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.journal-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 16px;
+}
+
+.journal-card-footer span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-orient);
+  font-size: 10px;
+}
+
+.journal-card-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.journal-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.journal-empty {
+  padding: 65px 20px;
+  text-align: center;
+  color: var(--color-muted);
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.journal-empty svg {
+  margin: 0 auto 12px;
+  color: var(--color-breaker-bay);
+}
+
+.journal-empty h3 {
+  color: var(--color-text);
+  font-size: 15px;
+}
+
+.journal-empty p {
+  margin-top: 5px;
+  font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  .journal-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .journal-artwork {
+    height: 160px;
+  }
+
+  .journal-card-content {
+    padding: 16px;
+  }
+}
+
+.delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+
+  background-color: transparent;
+  color: var(--color-muted);
+
+  font-size: 13px;
+  font-weight: 500;
+
+  transition: all 0.2s ease;
+}
+
+.delete-button:hover {
+  background-color: #FCEBE7;
+  border-color: var(--color-trinidad);
+  color: var(--color-trinidad);
+}
+
+/* EDIT MODAL */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  background: rgba(48, 47, 43, 0.5);
+}
+
+.edit-modal {
+  width: 100%;
+  max-width: 500px;
+  padding: 28px;
+
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.edit-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.edit-modal-header h2 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+}
+
+.modal-close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--color-muted);
+}
+
+.edit-song-title {
+  margin-bottom: 24px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.edit-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.edit-modal label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.edit-modal textarea,
+.edit-modal select,
+.edit-modal input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.edit-modal textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.edit-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.cancel-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 16px;
+  border: 1px solid var(--color-sisal);
+  border-radius: var(--radius-sm);
+
+  background-color: var(--color-sisal);
+  color: var(--color-text);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: all 0.2s ease;
+}
+
+.cancel-button:hover {
+  background-color: var(--color-border);
+  border-color: var(--color-border);
+}
+
+.edit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-muted);
+}
+
+.edit-button:hover {
+  color: var(--color-orient);
+  border-color: var(--color-orient);
+}

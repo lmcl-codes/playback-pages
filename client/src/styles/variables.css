@@ -2,7 +2,7 @@
 :root {
   /* FONTS */
   --font-heading: "Special Gothic Expanded One", sans-serif;
-  --font-body: "Inter", sans-serif;
+  --font-body: "Work Sans", sans-serif;
 
   /* BRAND COLORS */
   --color-orient: #026884;
@@ -13,7 +13,7 @@
 
   /* SUPPORTING COLORS */
   --color-background: #F8F6F1;
-  --color-text: #302F2B;
+  --color-text: #000000;
   --color-surface: #FFFFFF;
   --color-muted: #77736D;
   --color-border: #E8E2D9;

@@ -33,7 +33,6 @@ function RecentEntries() {
     <section className="recent-section">
       <div className="section-heading">
         <div>
-          <span className="eyebrow">FROM YOUR COLLECTION</span>
           <h3>Recently played pages</h3>
         </div>
 
