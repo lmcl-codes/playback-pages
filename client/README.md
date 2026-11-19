@@ -1,75 +1,111 @@
-# React + TypeScript + Vite
+# Playback Pages 🎧
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Your soundtrack, one page at a time.**
 
-Currently, two official plugins are available:
+Playback Pages is a personal music journaling web application where users can document the songs that become part of their stories. Save meaningful tracks, write reflections, track moods, and organize musical memories into collections.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
 
-## React Compiler
+- **Music Journal** – Create, view, edit, and delete personal song entries.
+- **Song Selection** – Choose from sample songs to associate with journal entries.
+- **Personal Reflections** – Write about the memories, experiences, and emotions connected to each song.
+- **Mood Tracking** – Associate moods with journal entries and discover your most frequently recorded mood.
+- **Collections** – Create, edit, and delete custom collections to organize journal entries.
+- **Multiple Collections** – Add a single journal entry to multiple collections.
+- **Dashboard** – View journal statistics, favorite moods, collection counts, and recent entries.
+- **Search and Filtering** – Find journal entries using song titles, artists, reflections, and mood filters.
+- **Local Storage** – Preserve journal entries and collections between browser sessions.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tech Stack
 
-## Expanding the ESLint configuration
+### Current Implementation
+- React
+- Vite
+- TypeScript
+- CSS
+- React Router
+- Lucide React
+- Browser Local Storage
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Planned Technologies
+- Node.js
+- Express.js
+- PostgreSQL
+- Prisma ORM
+- Spotify Web API
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 📁 Project Structure
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+playback-pages/
+└── client/
+    ├── public/
+    └── src/
+        ├── assets/
+        ├── components/
+        │   └── layout/
+        ├── pages/
+        ├── styles/
+        ├── types/
+        ├── App.tsx
+        └── main.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## 🚀 Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Prerequisites
+- Node.js
+- npm
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Installation
 
-```
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/lmcl-codes/playback-pages.git
+   ```
+
+2. Navigate to the frontend directory:
+
+   ```bash
+   cd playback-pages/client
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open the local URL provided by Vite in your browser.
+
+## 🗺️ Development Roadmap
+
+- [x] Set up React + Vite + TypeScript frontend
+- [x] Implement dashboard and journal pages
+- [x] Implement journal entry creation, editing, and deletion
+- [x] Add mood tracking and journal statistics
+- [x] Implement collection management
+- [x] Add Local Storage persistence
+- [ ] Integrate Spotify Web API for song search and metadata
+- [ ] Develop Express.js REST API
+- [ ] Set up PostgreSQL database and Prisma ORM
+- [ ] Implement backend-based data persistence
+- [ ] Improve validation, error handling, and testing
+- [ ] Deploy the application
+
+## 📌 Project Status
+
+**Currently under development.**
+
+Playback Pages is currently a frontend-focused implementation. Journal entries and collections are stored locally in the browser. Backend development, database integration, and Spotify API functionality are planned for future iterations.
+
+## 📄 License
+
+This project is currently a personal portfolio project. Licensing details will be added later.
