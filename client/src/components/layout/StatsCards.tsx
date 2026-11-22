@@ -26,21 +26,21 @@ function StatsCards({ entries, collections }: StatsCardsProps) {
 
   const stats = [
     {
-      label: "Songs Journaled",
-      value: String(entries.length).padStart(2, "0"),
+      label: "Songs journaled",
+      value: String(entries.length),
       description: "Little moments captured",
       icon: BookOpen,
       color: "orient",
     },
     {
       label: "Collections",
-      value: String(collections.length).padStart(2, "0"),
+      value: String(collections.length),
       description: "Your personal playlists",
       icon: Library,
       color: "trinidad",
     },
     {
-      label: "Favorite Mood",
+      label: "Favorite mood",
       value: favoriteMood,
       description: "Your most common feeling",
       icon: Heart,
@@ -62,7 +62,6 @@ function StatsCards({ entries, collections }: StatsCardsProps) {
             <div className="stat-info">
               <span>{stat.label}</span>
               <h3>{stat.value}</h3>
-              <p>{stat.description}</p>
             </div>
           </article>
         );

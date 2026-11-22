@@ -358,13 +358,14 @@
 }
 
 .stat-info span {
-  font-size: 11px;
-  color: var(--color-muted);
+  font-size: 15px;
+  color: var(--color-text-light);
+  font-family: var(--font-heading);
 }
 
 .stat-info h3 {
-  font-size: 21px;
-  margin: 4px 0;
+  font-size: 15px;
+  color: var(--color-text);
 }
 
 .stat-info p {

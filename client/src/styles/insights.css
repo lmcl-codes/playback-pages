@@ -1,0 +1,429 @@
+
+/* Insights Page */
+
+.insights-page {
+  width: 100%;
+}
+
+.insights-section-heading {
+  margin-bottom: 22px;
+}
+
+.insights-section-heading h3 {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+.insights-section-heading p {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+/* Statistics Grid */
+
+.insights-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.insight-stat-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 24px 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  font-family: var(--font-heading);
+}
+
+.insight-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(48, 47, 43, 0.09);
+}
+
+.insight-stat-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+}
+
+.insight-stat-icon.orient {
+  background: rgba(2, 104, 132, 0.10);
+  color: var(--color-orient);
+}
+
+.insight-stat-icon.trinidad {
+  background: rgba(225, 68, 10, 0.10);
+  color: var(--color-trinidad);
+}
+
+.insight-stat-icon.tabasco {
+  background: rgba(155, 47, 21, 0.10);
+  color: var(--color-tabasco);
+}
+
+.insight-stat-icon.breaker-bay {
+  background: rgba(95, 160, 166, 0.14);
+  color: var(--color-breaker-bay);
+}
+
+.insight-stat-info {
+  min-width: 0;
+}
+
+.insight-stat-info span {
+  display: block;
+  font-size: 15px;
+  color: var(--color-text-light);
+}
+
+.insight-stat-info h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+  font-family: var(--font-body);
+}
+
+.insight-stat-info p {
+  font-size: 11px;
+  color: var(--color-muted);
+  line-height: 1.5;
+  font-family: var(--font-body);
+}
+
+/* Responsive Layout */
+
+@media (max-width: 1200px) {
+  .insights-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .insights-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .insight-stat-card {
+    padding: 20px;
+  }
+}
+
+/* Musical Timeline */
+
+.timeline-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-soft);
+}
+
+.timeline-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 18px;
+  height: 220px;
+}
+
+.timeline-column {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  min-width: 0;
+}
+
+.timeline-count {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.timeline-bar-wrapper {
+  width: 100%;
+  max-width: 54px;
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(95, 160, 166, 0.10);
+  border-radius: var(--radius-md) var(--radius-md) 4px 4px;
+  overflow: hidden;
+}
+
+.timeline-bar {
+  width: 100%;
+  min-height: 0;
+  background: var(--color-breaker-bay);
+  border-radius: var(--radius-md) var(--radius-md) 4px 4px;
+  transition: height 0.4s ease;
+}
+
+.timeline-month {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+@media (max-width: 600px) {
+  .timeline-card {
+    padding: 20px 14px;
+  }
+
+  .timeline-chart {
+    gap: 8px;
+  }
+
+  .timeline-bar-wrapper {
+    max-width: 38px;
+  }
+}
+
+.insights-charts .insights-section-heading h3, 
+.mood-distribution .insights-section-heading h3 {
+  margin-top: 30px;
+}
+
+/* Mood Distribution */
+
+.mood-distribution {
+  margin-top: 32px;
+}
+
+.mood-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-soft);
+}
+
+.mood-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.mood-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.mood-item-header span:first-child {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.mood-item-header span:last-child {
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.mood-progress-track {
+  width: 100%;
+  height: 9px;
+  background: rgba(95, 160, 166, 0.12);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.mood-progress-bar {
+  height: 100%;
+  background: var(--color-breaker-bay);
+  border-radius: var(--radius-pill);
+  transition: width 0.4s ease;
+}
+
+.mood-empty {
+  font-size: 13px;
+  color: var(--color-muted);
+  text-align: center;
+  padding: 24px 0;
+}
+
+@media (max-width: 600px) {
+  .mood-card {
+    padding: 22px 18px;
+  }
+
+  .mood-item-header {
+    font-size: 12px;
+  }
+}
+
+
+/* Musical Favorites */
+
+.musical-favorites {
+  margin-top: 32px;
+}
+
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.favorites-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-soft);
+}
+
+.favorites-card > h4 {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 400;
+  margin-bottom: 22px;
+  color: var(--color-text);
+}
+
+.favorites-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.favorite-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.favorite-rank {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  color: var(--color-breaker-bay);
+  min-width: 28px;
+}
+
+.favorite-info {
+  min-width: 0;
+}
+
+.favorite-info h5 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.favorite-info p {
+  font-size: 11px;
+  color: var(--color-muted);
+}
+
+.favorites-empty {
+  font-size: 13px;
+  color: var(--color-muted);
+  text-align: center;
+  padding: 24px 0;
+}
+
+@media (max-width: 768px) {
+  .favorites-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .favorites-card {
+    padding: 22px;
+  }
+}
+
+/* Personal Music Milestones */
+.music-milestones {
+  margin-top: 32px;
+}
+
+.milestones-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.milestone-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.milestone-status {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 18px;
+}
+
+.milestone-card.achieved .milestone-status {
+  background: rgba(95, 160, 166, 0.15);
+  color: var(--color-orient);
+}
+
+.milestone-card.locked .milestone-status {
+  background: var(--color-background);
+  color: var(--color-muted);
+}
+
+.milestone-info h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.milestone-info p {
+  font-size: 12px;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.milestone-info span {
+  font-size: 11px;
+  color: var(--color-breaker-bay);
+  font-weight: 600;
+}
+
+.milestone-card.locked .milestone-info span {
+  color: var(--color-muted);
+}
+
+@media (max-width: 768px) {
+  .milestones-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .milestone-card {
+    padding: 20px;
+  }
+}

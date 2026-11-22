@@ -13,6 +13,7 @@ import "./styles/entry.css";
 import "./styles/journal.css";
 import type { Collection } from "./types/Collection";
 import Collections from "./pages/Collections";
+import Insights from "./pages/Insights";
 
 
 function App() {
@@ -113,9 +114,9 @@ function App() {
             <Route
               path="/insights"
               element={
-                <PlaceholderPage
-                  title="My Insights"
-                  description="Discover the moods, artists, and memories that make up your musical story."
+                <Insights
+                  entries={entries}
+                  collections={collections}
                 />
               }
             />
