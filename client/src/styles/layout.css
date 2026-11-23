@@ -196,7 +196,7 @@
 
 .welcome-section p {
   max-width: 470px;
-  color: #5E5146;
+  color: var(--color-text-light);
   font-size: 13px;
   line-height: 1.8;
 }
@@ -500,4 +500,12 @@
   .section-heading h3 {
     font-size: 16px;
   }
+}
+
+[data-theme="dark"] .nav-link.active {
+  color: #211F1D;
+}
+
+[data-theme="dark"] .primary-button {
+  color: #211F1D;
 }

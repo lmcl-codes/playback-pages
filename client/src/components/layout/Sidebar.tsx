@@ -25,7 +25,6 @@ function Sidebar() {
       </div>
 
       <nav className="sidebar-nav">
-        <span className="nav-heading">MENU</span>
 
         {navigationItems.map((item) => {
           const Icon = item.icon;

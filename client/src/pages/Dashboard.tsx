@@ -25,7 +25,6 @@ function Dashboard({ entries, collections }: DashboardProps) {
       <header className="page-header">
         <div>
           <h2>{greeting}</h2>
-          <p>Every song has a story. Let's keep yours.</p>
         </div>
 
         <button

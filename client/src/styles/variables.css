@@ -28,3 +28,24 @@
   /* SHADOWS */
   --shadow-soft: 0 4px 16px rgba(48, 47, 43, 0.06);
 }
+
+/* DARK THEME */
+[data-theme="dark"] {
+  /* BRAND COLORS */
+  --color-orient: #5FA0A6;
+  --color-sisal: #4A443D;
+  --color-breaker-bay: #78B8BC;
+  --color-trinidad: #F0784D;
+  --color-tabasco: #C45A3F;
+
+  /* SUPPORTING COLORS */
+  --color-background: #211F1D;
+  --color-text: #F4F0E9;
+  --color-text-light: #C3BDB3;
+  --color-surface: #2C2926;
+  --color-muted: #AAA39A;
+  --color-border: #45403B;
+
+  /* SHADOWS */
+  --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.18);
+}

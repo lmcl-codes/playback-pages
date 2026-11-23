@@ -14,6 +14,7 @@ import "./styles/journal.css";
 import type { Collection } from "./types/Collection";
 import Collections from "./pages/Collections";
 import Insights from "./pages/Insights";
+import Settings from "./pages/Settings";
 
 
 function App() {
@@ -122,14 +123,14 @@ function App() {
             />
 
             <Route
-              path="/settings"
-              element={
-                <PlaceholderPage
-                  title="Settings"
-                  description="Manage your account and personalize your music journal."
-                />
-              }
-            />
+            path="/settings"
+            element={
+              <Settings
+                entries={entries}
+                collections={collections}
+              />
+            }
+          />
 
             <Route
               path="*"
