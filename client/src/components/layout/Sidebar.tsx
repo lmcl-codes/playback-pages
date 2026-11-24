@@ -1,10 +1,13 @@
 
+import { useState } from "react";
 import {
   House,
   BookOpen,
   Library,
   ChartNoAxesColumnIncreasing,
   Settings,
+  Menu,
+  X,
 } from "lucide-react";
 
 import { NavLink } from "react-router-dom";
@@ -17,44 +20,68 @@ const navigationItems = [
 ];
 
 function Sidebar() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const closeMenu = () => setIsMenuOpen(false);
+
   return (
-    <aside className="sidebar">
-      <div className="sidebar-brand">
+    <aside className={`sidebar ${isMenuOpen ? "menu-open" : ""}`}>
+      <div className="mobile-sidebar-header">
+        <div className="sidebar-brand">
+          <h1>PLAYBACK PAGES</h1>
+          <p>Your soundtrack, one page at a time.</p>
+        </div>
+
+        <button
+          type="button"
+          className="mobile-menu-toggle"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isMenuOpen}
+        >
+          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
+
+      <div className="sidebar-brand desktop-sidebar-brand">
         <h1>PLAYBACK PAGES</h1>
         <p>Your soundtrack, one page at a time.</p>
       </div>
 
-      <nav className="sidebar-nav">
+      <div className="sidebar-menu">
+        <nav className="sidebar-nav">
+          {navigationItems.map((item) => {
+            const Icon = item.icon;
 
-        {navigationItems.map((item) => {
-          const Icon = item.icon;
+            return (
+              <NavLink
+                to={item.path}
+                className={({ isActive }) =>
+                  `nav-link ${isActive ? "active" : ""}`
+                }
+                key={item.label}
+                end={item.path === "/"}
+                onClick={closeMenu}
+              >
+                <Icon size={19} strokeWidth={1.8} />
+                <span>{item.label}</span>
+              </NavLink>
+            );
+          })}
+        </nav>
 
-          return (
-            <NavLink
-              to={item.path}
-              className={({ isActive }) =>
-                `nav-link ${isActive ? "active" : ""}`
-              }
-              key={item.label}
-              end={item.path === "/"}
-            >
-              <Icon size={19} strokeWidth={1.8} />
-              <span>{item.label}</span>
-            </NavLink>
-          );
-        })}
-      </nav>
-
-      <div className="sidebar-bottom">
-        <NavLink
-          to="/settings"
-          className={({ isActive }) =>
-            `nav-link ${isActive ? "active" : ""}`
-          }
-        >
-          <Settings size={19} strokeWidth={1.8} />
-          <span>Settings</span>
-        </NavLink>
+        <div className="sidebar-bottom">
+          <NavLink
+            to="/settings"
+            className={({ isActive }) =>
+              `nav-link ${isActive ? "active" : ""}`
+            }
+            onClick={closeMenu}
+          >
+            <Settings size={19} strokeWidth={1.8} />
+            <span>Settings</span>
+          </NavLink>
+        </div>
       </div>
     </aside>
   );

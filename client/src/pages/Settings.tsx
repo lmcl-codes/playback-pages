@@ -6,18 +6,16 @@ import type { Collection } from "../types/Collection";
 type SettingsProps = {
   entries: JournalEntry[];
   collections: Collection[];
+  theme: string;
+  setTheme: (theme: string) => void;
 };
 
-function Settings({ entries, collections }: SettingsProps) {
+function Settings({ entries, collections, theme, setTheme }: SettingsProps) {
   const savedProfile = localStorage.getItem("playback-pages-profile");
-  const [theme, setTheme] = useState(
-  localStorage.getItem("playback-pages-theme") || "light"
-);
 
-    useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("playback-pages-theme", theme);
-    }, [theme]);
+useEffect(() => {
+  localStorage.setItem("playback-pages-theme", theme);
+}, [theme]);
 
 let initialProfile = {
   displayName: "Music Lover",

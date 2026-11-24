@@ -18,6 +18,14 @@ import Settings from "./pages/Settings";
 
 
 function App() {
+  const [theme, setTheme] = useState(
+    () => localStorage.getItem("playback-pages-theme") || "light"
+  );
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
+
   const [entries, setEntries] = useState<JournalEntry[]>(() => {
     try {
       const savedEntries = localStorage.getItem("playback-pages-entries");
@@ -128,6 +136,8 @@ function App() {
               <Settings
                 entries={entries}
                 collections={collections}
+                theme={theme}
+                setTheme={setTheme}
               />
             }
           />

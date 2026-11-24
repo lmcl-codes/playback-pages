@@ -135,6 +135,14 @@ function Collections({ collections, setCollections, entries, setEntries }: Colle
                             setCollections((prevCollections) =>
                                 prevCollections.filter((item) => item.id !== collection.id)
                             );
+                              setEntries((prevEntries) =>
+                              prevEntries.map((entry) => ({
+                                ...entry,
+                                collectionIds: entry.collectionIds?.filter(
+                                  (id) => id !== collection.id
+                                ),
+                              }))
+                            );
                             }
                         }}
                         >

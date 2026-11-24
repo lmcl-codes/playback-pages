@@ -265,10 +265,12 @@ function NewEntry({ setEntries, collections }: NewEntryProps) {
         </section>
 
         <section className="form-section">
-          <div className="section-label">
-            <h3>Add to Collections</h3>
-            <p>Organize this song into one or more collections.</p>
-          </div>
+          <label className="form-label">
+            05 / ADD TO COLLECTIONS
+          </label>
+          <p className="form-description">
+            Organize this song into one or more collections.
+          </p>
 
           {collections.length > 0 ? (
             <div className="collection-options">
