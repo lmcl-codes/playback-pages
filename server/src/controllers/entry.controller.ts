@@ -9,7 +9,7 @@ import {
 } from "../services/entry.service.js";
 
 const getEntryId = (req: Request): string => {
-  const id = getEntryId(req);
+  const id = req.params.id;
 
   if (typeof id !== "string") {
     throw new Error("Invalid journal entry ID.");
