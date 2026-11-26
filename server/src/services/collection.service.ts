@@ -26,7 +26,7 @@ export const getCollectionById = async (id: string) => {
 // Create a new collection
 export const createCollection = async (data: {
   name: string;
-  description?: string;
+  description?: string | null;
   entryIds?: string[];
 }) => {
   const { entryIds, ...collectionData } = data;

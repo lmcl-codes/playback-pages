@@ -24,8 +24,8 @@ export const getEntryById = async (id: string) => {
 export const createEntry = async (data: {
   title: string;
   artist: string;
-  album?: string;
-  artwork?: string;
+  album?: string | null;
+  artwork?: string | null;
   mood: string;
   date: Date;
   reflection: string;
@@ -44,8 +44,8 @@ export const updateEntry = async (
   data: {
     title?: string;
     artist?: string;
-    album?: string;
-    artwork?: string;
+    album?: string | null;
+    artwork?: string | null;
     mood?: string;
     date?: Date;
     reflection?: string;
