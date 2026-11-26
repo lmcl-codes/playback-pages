@@ -4,6 +4,7 @@ import cors from "cors";
 import healthRoutes from "./routes/health.routes.js";
 import prisma from "./config/database.js";
 import entryRoutes from "./routes/entry.routes.js";
+import collectionRoutes from "./routes/collection.routes.js";
 
 const app = express();
 
@@ -19,6 +20,7 @@ app.use(express.json());
 // API Routes
 app.use("/api/health", healthRoutes);
 app.use("/api/entries", entryRoutes);
+app.use("/api/collections", collectionRoutes);
 
 // Temporary database connection test
 app.get("/api/test-db", async (_req, res) => {
