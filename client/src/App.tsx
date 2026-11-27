@@ -1,67 +1,58 @@
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useEffect, useState } from "react";
 
 import Sidebar from "./components/layout/Sidebar";
 import Journal from "./pages/Journal";
 import Dashboard from "./pages/Dashboard";
 import NewEntry from "./pages/NewEntry";
 import PlaceholderPage from "./pages/PlaceholderPage";
-import { useEffect, useState } from "react";
-import type { JournalEntry } from "./types/JournalEntry";
-import "./styles/layout.css";
-import "./styles/entry.css";
-import "./styles/journal.css";
-import type { Collection } from "./types/Collection";
 import Collections from "./pages/Collections";
 import Insights from "./pages/Insights";
 import Settings from "./pages/Settings";
 
+import type { JournalEntry } from "./types/JournalEntry";
+import type { Collection } from "./types/Collection";
+
+import { getEntries } from "./api/entryApi";
+import { getCollections } from "./api/collectionApi";
+
+import "./styles/layout.css";
+import "./styles/entry.css";
+import "./styles/journal.css";
 
 function App() {
   const [theme, setTheme] = useState(
     () => localStorage.getItem("playback-pages-theme") || "light"
   );
 
+  const [entries, setEntries] = useState<JournalEntry[]>([]);
+  const [collections, setCollections] = useState<Collection[]>([]);
+
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("playback-pages-theme", theme);
   }, [theme]);
 
-  const [entries, setEntries] = useState<JournalEntry[]>(() => {
-    try {
-      const savedEntries = localStorage.getItem("playback-pages-entries");
-
-      return savedEntries ? JSON.parse(savedEntries) : [];
-    } catch (error) {
-      console.error("Failed to load journal entries:", error);
-      return [];
-    }
-  });
-
-  const [collections, setCollections] = useState<Collection[]>(() => {
-    try {
-      const savedCollections = localStorage.getItem("playback-pages-collections");
-      return savedCollections ? JSON.parse(savedCollections) : [];
-    } catch (error) {
-      console.error("Failed to load collections:", error);
-      return [];
-    }
-  });
-
   useEffect(() => {
-    localStorage.setItem(
-      "playback-pages-collections",
-      JSON.stringify(collections)
-    );
-  }, [collections]);
+    const loadData = async () => {
+      try {
+        const [entriesData, collectionsData] = await Promise.all([
+          getEntries(),
+          getCollections(),
+        ]);
 
-  useEffect(() => {
-    localStorage.setItem(
-      "playback-pages-entries",
-      JSON.stringify(entries)
-    );
-  }, [entries]);
+        setEntries(entriesData);
+        setCollections(collectionsData);
+      } catch (error) {
+        console.error("Failed to load application data:", error);
+      }
+    };
 
-  const handleDeleteEntry = (id: number) => {
+    loadData();
+  }, []);
+
+  const handleDeleteEntry = (id: string) => {
     setEntries((prevEntries) =>
       prevEntries.filter((entry) => entry.id !== id)
     );
@@ -84,7 +75,12 @@ function App() {
           <Routes>
             <Route
               path="/"
-              element={<Dashboard entries={entries} collections={collections} />}
+              element={
+                <Dashboard
+                  entries={entries}
+                  collections={collections}
+                />
+              }
             />
 
             <Route
@@ -131,16 +127,16 @@ function App() {
             />
 
             <Route
-            path="/settings"
-            element={
-              <Settings
-                entries={entries}
-                collections={collections}
-                theme={theme}
-                setTheme={setTheme}
-              />
-            }
-          />
+              path="/settings"
+              element={
+                <Settings
+                  entries={entries}
+                  collections={collections}
+                  theme={theme}
+                  setTheme={setTheme}
+                />
+              }
+            />
 
             <Route
               path="*"

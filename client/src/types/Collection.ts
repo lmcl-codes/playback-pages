@@ -1,6 +1,10 @@
+import type { JournalEntry } from "./JournalEntry";
+
 export type Collection = {
-  id: number;
+  id: string;
   name: string;
-  description: string;
+  description: string | null;
   createdAt: string;
+  updatedAt: string;
+  entries?: JournalEntry[];
 };

@@ -4,6 +4,7 @@ import type { Dispatch, SetStateAction } from "react";
 import type { JournalEntry } from "../types/JournalEntry";
 import { useNavigate } from "react-router-dom";
 import type { Collection } from "../types/Collection";
+import { createEntry } from "../api/entryApi";
 
 const sampleSongs = [
   {
@@ -59,13 +60,13 @@ function NewEntry({ setEntries, collections }: NewEntryProps) {
     date: "",
   });
   const [isSaving, setIsSaving] = useState(false);
-  const [selectedCollections, setSelectedCollections] = useState<number[]>([]);
+  const [selectedCollections, setSelectedCollections] = useState<string[]>([]);
 
   const filteredSongs = sampleSongs.filter((song) =>
     `${song.title} ${song.artist}`.toLowerCase().includes(search.toLowerCase())
   );
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (isSaving) return;
     const newErrors = {
       song: selectedSong ? "" : "Please select a song.",
@@ -84,23 +85,34 @@ function NewEntry({ setEntries, collections }: NewEntryProps) {
 
     setIsSaving(true);
 
-    const newEntry: JournalEntry = {
-      id: Date.now(),
-      title: selectedSong!.title,
-      artist: selectedSong!.artist,
-      album: selectedSong!.album,
-      artwork: selectedSong!.artwork,
-      mood,
-      date: memoryDate,
-      reflection: reflection.trim(),
-      collectionIds: selectedCollections,
-    };
+    try {
+      const newEntry = await createEntry({
+        title: selectedSong!.title,
+        artist: selectedSong!.artist,
+        album: selectedSong!.album,
+        artwork: selectedSong!.artwork,
+        mood,
+        date: memoryDate,
+        reflection: reflection.trim(),
+        collectionIds: selectedCollections,
+      });
 
-    setEntries((prevEntries) => [newEntry, ...prevEntries]);
+      setEntries((prevEntries) => [newEntry, ...prevEntries]);
 
-    navigate("/journal", {
-      state: { success: true },
-    });
+      navigate("/journal", {
+        state: { success: true },
+      });
+    } catch (error) {
+      console.error("Failed to save journal entry:", error);
+
+      alert(
+        error instanceof Error
+          ? error.message
+          : "Failed to save your journal entry."
+      );
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   return (

@@ -21,6 +21,7 @@ export const getEntryById = async (id: string) => {
   });
 };
 
+
 export const createEntry = async (data: {
   title: string;
   artist: string;
@@ -29,15 +30,24 @@ export const createEntry = async (data: {
   mood: string;
   date: Date;
   reflection: string;
+  collectionIds?: string[];
 }) => {
+  const { collectionIds, ...entryData } = data;
+
   return prisma.journalEntry.create({
-    data,
+    data: {
+      ...entryData,
+      ...(collectionIds?.length && {
+        collections: {
+          connect: collectionIds.map((id) => ({ id })),
+        },
+      }),
+    },
     include: {
       collections: true,
     },
   });
 };
-
 
 export const updateEntry = async (
   id: string,

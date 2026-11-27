@@ -39,10 +39,11 @@ function Collections({ collections, setCollections, entries, setEntries }: Colle
         );
     } else {
         const newCollection: Collection = {
-        id: Date.now(),
+        id: crypto.randomUUID(),
         name: name.trim(),
         description: description.trim(),
         createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
         };
 
         setCollections((prevCollections) => [
@@ -88,14 +89,19 @@ function Collections({ collections, setCollections, entries, setEntries }: Colle
             <article className="collection-card" key={collection.id}>
                 {(() => {
                     const collectionEntries = entries.filter((entry) =>
-                        entry.collectionIds?.includes(collection.id)
+                      entry.collections?.some(
+                        (entryCollection) => entryCollection.id === collection.id
+                      )
                     );
 
                     return (
                         <div className="collection-cover">
                         {collectionEntries.length > 0 ? (
                             <img
-                            src={collectionEntries[0].artwork}
+                            src={
+                              collectionEntries[0].artwork ||
+                              "https://placehold.co/120x120/F8F6F1/026884?text=No+Artwork"
+                            }
                             alt={`${collection.name} cover`}
                             />
                         ) : (
@@ -115,7 +121,7 @@ function Collections({ collections, setCollections, entries, setEntries }: Colle
                         onClick={() => {
                             setEditingCollection(collection);
                             setName(collection.name);
-                            setDescription(collection.description);
+                            setDescription(collection.description || "");
                             setShowModal(true);
                         }}
                         >
@@ -155,7 +161,9 @@ function Collections({ collections, setCollections, entries, setEntries }: Colle
                 <div className="collection-entries">
                     {(() => {
                         const collectionEntries = entries.filter((entry) =>
-                        entry.collectionIds?.includes(collection.id)
+                          entry.collections?.some(
+                            (entryCollection) => entryCollection.id === collection.id
+                          )
                         );
 
                         return (
@@ -170,7 +178,10 @@ function Collections({ collections, setCollections, entries, setEntries }: Colle
                                 {collectionEntries.map((entry) => (
                                 <div className="collection-song" key={entry.id}>
                                     <img
-                                        src={entry.artwork}
+                                        src={
+                                          entry.artwork ||
+                                          "https://placehold.co/120x120/F8F6F1/026884?text=No+Artwork"
+                                        }
                                         alt={`${entry.album} artwork`}
                                     />
 

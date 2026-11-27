@@ -36,6 +36,7 @@ const validateEntryData = (
     "mood",
     "date",
     "reflection",
+    "collectionIds"
   ];
 
   for (const field of Object.keys(entryData)) {
@@ -91,6 +92,17 @@ const validateEntryData = (
       !entryData[field].trim()
     ) {
       return `${field} cannot be empty.`;
+    }
+  }
+
+  if ("collectionIds" in entryData) {
+    if (
+      !Array.isArray(entryData.collectionIds) ||
+      !entryData.collectionIds.every(
+        (id) => typeof id === "string" && id.trim() !== ""
+      )
+    ) {
+      return "collectionIds must be an array of valid collection IDs.";
     }
   }
 
@@ -170,10 +182,18 @@ export const addEntry = async (req: Request, res: Response) => {
       mood: req.body.mood,
       date: new Date(req.body.date),
       reflection: req.body.reflection,
+      collectionIds: req.body.collectionIds,
     });
 
     res.status(201).json(entry);
-  } catch (error) {
+    } catch (error) {
+    if (isRecordNotFoundError(error)) {
+      res.status(400).json({
+        message: "One or more collection IDs do not exist.",
+      });
+      return;
+    }
+
     console.error("Error creating journal entry:", error);
     res.status(500).json({ message: "Failed to create journal entry." });
   }

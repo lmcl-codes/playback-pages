@@ -19,7 +19,7 @@ const moodFilters = [
 
 type JournalProps = {
   entries: JournalEntry[];
-  onDeleteEntry: (id: number) => void;
+  onDeleteEntry: (id: string) => void;
   onUpdateEntry: (updatedEntry: JournalEntry) => void;
 };
 
@@ -120,7 +120,10 @@ function Journal({ entries, onDeleteEntry, onUpdateEntry }: JournalProps) {
             <article className="journal-card" key={entry.id}>
 
               <div className="journal-artwork">
-                <img src={entry.artwork} alt={`${entry.album} placeholder artwork`} />
+                <img
+                  src={entry.artwork || "https://placehold.co/120x120/F8F6F1/026884?text=No+Artwork"}
+                  alt={`${entry.album || "Unknown album"} artwork`}
+                />
                 <span className="artwork-mood">{entry.mood}</span>
               </div>
 
@@ -310,7 +313,7 @@ function Journal({ entries, onDeleteEntry, onUpdateEntry }: JournalProps) {
             <div className="view-modal-content">
               <img
                 className="view-modal-artwork"
-                src={viewingEntry.artwork}
+                src={viewingEntry.artwork || "https://placehold.co/120x120/F8F6F1/026884?text=No+Artwork"}
                 alt={`${viewingEntry.album} artwork`}
               />
 
