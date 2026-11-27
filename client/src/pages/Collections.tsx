@@ -3,6 +3,7 @@ import { Plus, Library, X, Trash2, Pencil } from "lucide-react";
 import type { Dispatch, SetStateAction, FormEvent } from "react";
 import type { Collection } from "../types/Collection";
 import type { JournalEntry } from "../types/JournalEntry";
+import { createCollection, updateCollection, deleteCollection } from "../api/collectionApi";
 
 
 type CollectionsProps = {
@@ -19,37 +20,61 @@ function Collections({ collections, setCollections, entries, setEntries }: Colle
   const [editingCollection, setEditingCollection] =
   useState<Collection | null>(null);
   
-
-  const handleSaveCollection = (e: FormEvent) => {
+  const handleSaveCollection = async (e: FormEvent) => {
     e.preventDefault();
 
     if (!name.trim()) return;
 
     if (editingCollection) {
-        setCollections((prevCollections) =>
-        prevCollections.map((collection) =>
-            collection.id === editingCollection.id
-            ? {
-                ...collection,
-                name: name.trim(),
-                description: description.trim(),
-                }
-            : collection
-        )
+      try {
+        const updatedCollection = await updateCollection(
+          editingCollection.id,
+          {
+            name: name.trim(),
+            description: description.trim() || null,
+          }
         );
+
+        setCollections((prevCollections) =>
+          prevCollections.map((collection) =>
+            collection.id === updatedCollection.id
+              ? updatedCollection
+              : collection
+          )
+        );
+      } catch (error) {
+        console.error("Failed to update collection:", error);
+
+        alert(
+          error instanceof Error
+            ? error.message
+            : "Failed to update collection."
+        );
+
+        return;
+      }
     } else {
-        const newCollection: Collection = {
-        id: crypto.randomUUID(),
-        name: name.trim(),
-        description: description.trim(),
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-        };
+      try {
+        const newCollection = await createCollection({
+          name: name.trim(),
+          description: description.trim() || null,
+        });
 
         setCollections((prevCollections) => [
-        ...prevCollections,
-        newCollection,
+          newCollection,
+          ...prevCollections,
         ]);
+      } catch (error) {
+        console.error("Failed to create collection:", error);
+
+        alert(
+          error instanceof Error
+            ? error.message
+            : "Failed to create collection."
+        );
+
+        return;
+      }
     }
 
     setName("");
@@ -132,23 +157,36 @@ function Collections({ collections, setCollections, entries, setEntries }: Colle
                         type="button"
                         className="delete-collection"
                         title="Delete collection"
-                        onClick={() => {
+                        onClick={ async () => {
                             const confirmed = window.confirm(
                             `Are you sure you want to delete "${collection.name}"?`
                             );
 
                             if (confirmed) {
-                            setCollections((prevCollections) =>
-                                prevCollections.filter((item) => item.id !== collection.id)
-                            );
-                              setEntries((prevEntries) =>
-                              prevEntries.map((entry) => ({
-                                ...entry,
-                                collectionIds: entry.collectionIds?.filter(
-                                  (id) => id !== collection.id
-                                ),
-                              }))
-                            );
+                              try {
+                                await deleteCollection(collection.id);
+
+                                setCollections((prevCollections) =>
+                                  prevCollections.filter((item) => item.id !== collection.id)
+                                );
+
+                                setEntries((prevEntries) =>
+                                  prevEntries.map((entry) => ({
+                                    ...entry,
+                                    collections: entry.collections?.filter(
+                                      (item) => item.id !== collection.id
+                                    ),
+                                  }))
+                                );
+                              } catch (error) {
+                                console.error("Failed to delete collection:", error);
+
+                                alert(
+                                  error instanceof Error
+                                    ? error.message
+                                    : "Failed to delete collection."
+                                );
+                              }
                             }
                         }}
                         >
@@ -194,25 +232,63 @@ function Collections({ collections, setCollections, entries, setEntries }: Colle
                                         type="button"
                                         className="remove-collection-song"
                                         title="Remove from collection"
-                                        onClick={() => {
-                                        const confirmed = window.confirm(
+                                        onClick={async () => {
+                                          const confirmed = window.confirm(
                                             `Remove "${entry.title}" from "${collection.name}"?`
-                                        );
+                                          );
 
-                                        if (confirmed) {
-                                            setEntries((prevEntries) =>
-                                                prevEntries.map((item) =>
-                                                item.id === entry.id
-                                                    ? {
-                                                        ...item,
-                                                        collectionIds: (item.collectionIds || []).filter(
-                                                        (id) => id !== collection.id
-                                                        ),
-                                                    }
+                                          if (confirmed) {
+                                            try {
+                                              const remainingEntryIds = entries
+                                                .filter(
+                                                  (item) =>
+                                                    item.id !== entry.id &&
+                                                    item.collections?.some(
+                                                      (itemCollection) => itemCollection.id === collection.id
+                                                    )
+                                                )
+                                                .map((item) => item.id);
+
+                                              const updatedCollection = await updateCollection(
+                                                collection.id,
+                                                {
+                                                  entryIds: remainingEntryIds,
+                                                }
+                                              );
+
+                                              setCollections((prevCollections) =>
+                                                prevCollections.map((item) =>
+                                                  item.id === updatedCollection.id
+                                                    ? updatedCollection
                                                     : item
                                                 )
-                                            );
+                                              );
+
+                                              setEntries((prevEntries) =>
+                                                prevEntries.map((item) =>
+                                                  item.id === entry.id
+                                                    ? {
+                                                        ...item,
+                                                        collections: item.collections?.filter(
+                                                          (itemCollection) => itemCollection.id !== collection.id
+                                                        ),
+                                                        collectionIds: item.collectionIds?.filter(
+                                                          (id) => id !== collection.id
+                                                        ),
+                                                      }
+                                                    : item
+                                                )
+                                              );
+                                            } catch (error) {
+                                              console.error("Failed to remove song from collection:", error);
+
+                                              alert(
+                                                error instanceof Error
+                                                  ? error.message
+                                                  : "Failed to remove song from collection."
+                                              );
                                             }
+                                          }
                                         }}
                                     >
                                         <X size={16} />

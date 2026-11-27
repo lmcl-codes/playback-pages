@@ -95,13 +95,15 @@ const topArtists = Object.values(artistCounts)
 const albumCounts = entries.reduce<
   Record<string, { name: string; artist: string; count: number }>
 >((counts, entry) => {
-  const key = `${entry.artist.trim().toLowerCase()}-${entry.album.trim().toLowerCase()}`;
+  const album = entry.album?.trim();
 
-  if (!entry.album.trim()) return counts;
+  if (!album) return counts;
+
+  const key = `${entry.artist.trim().toLowerCase()}-${album.toLowerCase()}`;
 
   if (!counts[key]) {
     counts[key] = {
-      name: entry.album.trim(),
+      name: album,
       artist: entry.artist.trim(),
       count: 0,
     };

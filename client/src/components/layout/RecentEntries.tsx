@@ -33,7 +33,7 @@ function RecentEntries({ entries }: RecentEntriesProps) {
           recentEntries.map((entry) => (
             <article className="recent-card" key={entry.id}>
               <img
-                src={entry.artwork}
+                src={entry.artwork ?? undefined}
                 alt={`${entry.album} artwork`}
               />
 

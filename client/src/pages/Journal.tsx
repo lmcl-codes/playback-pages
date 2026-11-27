@@ -1,9 +1,8 @@
-
 import { useEffect, useState } from "react";
 import { Search, Plus, Music2, CalendarDays, Trash2, Pencil, X, Eye } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import type { JournalEntry } from "../types/JournalEntry";
-
+import { updateEntry, deleteEntry } from "../api/entryApi";
 
 const moodFilters = [
   "All",
@@ -159,13 +158,24 @@ function Journal({ entries, onDeleteEntry, onUpdateEntry }: JournalProps) {
                     
                     <button
                       className="delete-button"
-                      onClick={() => {
+                      onClick={async () => {
                         const confirmed = window.confirm(
                           "Are you sure you want to delete this journal entry?"
                         );
 
                         if (confirmed) {
-                          onDeleteEntry(entry.id);
+                          try {
+                            await deleteEntry(entry.id);
+                            onDeleteEntry(entry.id);
+                          } catch (error) {
+                            console.error("Failed to delete journal entry:", error);
+
+                            alert(
+                              error instanceof Error
+                                ? error.message
+                                : "Failed to delete journal entry."
+                            );
+                          }
                         }
                       }}
                       aria-label={`Delete ${entry.title}`}
@@ -215,10 +225,27 @@ function Journal({ entries, onDeleteEntry, onUpdateEntry }: JournalProps) {
             </p>
 
             <form
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
-                onUpdateEntry(editingEntry);
-                setEditingEntry(null);
+
+                try {
+                  const updatedEntry = await updateEntry(editingEntry.id, {
+                    mood: editingEntry.mood,
+                    date: editingEntry.date,
+                    reflection: editingEntry.reflection.trim(),
+                  });
+
+                  onUpdateEntry(updatedEntry);
+                  setEditingEntry(null);
+                } catch (error) {
+                  console.error("Failed to update journal entry:", error);
+
+                  alert(
+                    error instanceof Error
+                      ? error.message
+                      : "Failed to update journal entry."
+                  );
+                }
               }}
             >
               <label>Reflection</label>
