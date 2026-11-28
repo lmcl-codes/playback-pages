@@ -1,34 +1,12 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ArrowLeft, Search, Music2, CalendarDays } from "lucide-react";
+import type { SpotifyTrack } from "../api/spotifyApi";
+import { searchSpotify } from "../api/spotifyApi";
 import type { Dispatch, SetStateAction } from "react";
 import type { JournalEntry } from "../types/JournalEntry";
 import { useNavigate } from "react-router-dom";
 import type { Collection } from "../types/Collection";
 import { createEntry } from "../api/entryApi";
-
-const sampleSongs = [
-  {
-    id: 1,
-    title: "Cardigan",
-    artist: "Taylor Swift",
-    album: "folklore",
-    artwork: "https://placehold.co/120x120/026884/FFFFFF?text=01",
-  },
-  {
-    id: 2,
-    title: "Birds of a Feather",
-    artist: "Billie Eilish",
-    album: "HIT ME HARD AND SOFT",
-    artwork: "https://placehold.co/120x120/E1440A/FFFFFF?text=02",
-  },
-  {
-    id: 3,
-    title: "The Night We Met",
-    artist: "Lord Huron",
-    album: "Strange Trails",
-    artwork: "https://placehold.co/120x120/5FA0A6/FFFFFF?text=03",
-  },
-];
 
 const moods = [
   "Happy",
@@ -49,7 +27,10 @@ type NewEntryProps = {
 function NewEntry({ setEntries, collections }: NewEntryProps) {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
-  const [selectedSong, setSelectedSong] = useState<(typeof sampleSongs)[number] | null>(null);
+  const [selectedSong, setSelectedSong] = useState<SpotifyTrack | null>(null);
+  const [searchResults, setSearchResults] = useState<SpotifyTrack[]>([]);
+  const [isSearching, setIsSearching] = useState(false);
+  const [searchError, setSearchError] = useState("");
   const [reflection, setReflection] = useState("");
   const [mood, setMood] = useState("");
   const [memoryDate, setMemoryDate] = useState("");
@@ -62,9 +43,36 @@ function NewEntry({ setEntries, collections }: NewEntryProps) {
   const [isSaving, setIsSaving] = useState(false);
   const [selectedCollections, setSelectedCollections] = useState<string[]>([]);
 
-  const filteredSongs = sampleSongs.filter((song) =>
-    `${song.title} ${song.artist}`.toLowerCase().includes(search.toLowerCase())
-  );
+  useEffect(() => {
+  if (!search.trim()) {
+    setSearchResults([]);
+    setIsSearching(false);
+    setSearchError("");
+    return;
+  }
+
+  const debounceTimer = setTimeout(async () => {
+    setIsSearching(true);
+    setSearchError("");
+
+    try {
+      const tracks = await searchSpotify(search.trim());
+      setSearchResults(tracks);
+    } catch (error) {
+      console.error("Spotify search failed:", error);
+
+      setSearchError(
+        error instanceof Error
+          ? error.message
+          : "Unable to search Spotify."
+      );
+    } finally {
+      setIsSearching(false);
+    }
+  }, 500);
+
+  return () => clearTimeout(debounceTimer);
+}, [search]);
 
   const handleSave = async () => {
     if (isSaving) return;
@@ -87,10 +95,10 @@ function NewEntry({ setEntries, collections }: NewEntryProps) {
 
     try {
       const newEntry = await createEntry({
-        title: selectedSong!.title,
-        artist: selectedSong!.artist,
-        album: selectedSong!.album,
-        artwork: selectedSong!.artwork,
+        title: selectedSong!.name,
+        artist: selectedSong!.artists.map((artist) => artist.name).join(", "),
+        album: selectedSong!.album.name,
+        artwork: selectedSong!.album.images[0]?.url || null,
         mood,
         date: memoryDate,
         reflection: reflection.trim(),
@@ -135,26 +143,40 @@ function NewEntry({ setEntries, collections }: NewEntryProps) {
           </p>
 
           {selectedSong ? (
-            <div className="selected-song">
-              <img src={selectedSong.artwork} alt="Selected album artwork" />
+            
+          <div className="selected-song">
+            <img
+              src={
+                selectedSong.album.images[0]?.url ||
+                "https://placehold.co/120x120/026884/FFFFFF?text=No+Artwork"
+              }
+              alt={`${selectedSong.name} album artwork`}
+            />
 
-              <div>
-                <h4>{selectedSong.title}</h4>
-                <p>{selectedSong.artist} · {selectedSong.album}</p>
-              </div>
-
-              <button
-                type="button"
-                className="change-song"
-                onClick={() => {
-                  setSelectedSong(null);
-                  setSearch("");
-                  setErrors((prev) => ({ ...prev, song: "" }));
-                }}
-              >
-                Change
-              </button>
+            <div>
+              <h4>{selectedSong.name}</h4>
+              <p>
+                {selectedSong.artists.map((artist) => artist.name).join(", ")}
+                {" · "}
+                {selectedSong.album.name}
+              </p>
             </div>
+
+            <button
+              type="button"
+              className="change-song"
+              onClick={() => {
+                setSelectedSong(null);
+                setSearch("");
+                setSearchResults([]);
+                setSearchError("");
+                setErrors((prev) => ({ ...prev, song: "" }));
+              }}
+            >
+              Change
+            </button>
+          </div>
+
           ) : (
             <>
               <div className="song-search">
@@ -169,8 +191,12 @@ function NewEntry({ setEntries, collections }: NewEntryProps) {
 
               {search.trim() && (
                 <div className="song-results">
-                  {filteredSongs.length > 0 ? (
-                    filteredSongs.map((song) => (
+                  {isSearching ? (
+                    <p className="no-results">Searching Spotify...</p>
+                  ) : searchError ? (
+                    <p className="no-results">{searchError}</p>
+                  ) : searchResults.length > 0 ? (
+                    searchResults.map((song) => (
                       <button
                         type="button"
                         className="song-result"
@@ -178,13 +204,24 @@ function NewEntry({ setEntries, collections }: NewEntryProps) {
                         onClick={() => {
                           setSelectedSong(song);
                           setSearch("");
+                          setSearchResults([]);
                           setErrors((prev) => ({ ...prev, song: "" }));
                         }}
                       >
-                        <img src={song.artwork} alt="" />
+                        <img
+                          src={
+                            song.album.images[0]?.url ||
+                            "https://placehold.co/120x120/026884/FFFFFF?text=No+Artwork"
+                          }
+                          alt={`${song.name} album artwork`}
+                        />
                         <span>
-                          <strong>{song.title}</strong>
-                          <small>{song.artist} · {song.album}</small>
+                          <strong>{song.name}</strong>
+                          <small>
+                            {song.artists.map((artist) => artist.name).join(", ")}
+                            {" · "}
+                            {song.album.name}
+                          </small>
                         </span>
                         <Music2 size={17} />
                       </button>
@@ -194,6 +231,7 @@ function NewEntry({ setEntries, collections }: NewEntryProps) {
                   )}
                 </div>
               )}
+
             </>
           )}
           {errors.song && <p className="field-error">{errors.song}</p>}

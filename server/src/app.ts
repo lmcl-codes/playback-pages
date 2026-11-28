@@ -1,9 +1,9 @@
-
 import express from "express";
 import cors from "cors";
 import healthRoutes from "./routes/health.routes.js";
 import entryRoutes from "./routes/entry.routes.js";
 import collectionRoutes from "./routes/collection.routes.js";
+import spotifyRoutes from "./routes/spotify.routes.js";
 
 const app = express();
 
@@ -20,5 +20,6 @@ app.use(express.json());
 app.use("/api/health", healthRoutes);
 app.use("/api/entries", entryRoutes);
 app.use("/api/collections", collectionRoutes);
+app.use("/api/spotify", spotifyRoutes);
 
 export default app;
