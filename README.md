@@ -1,150 +1,265 @@
-# Playback Pages 🎧
+# Playback Pages
 
 **Your soundtrack, one page at a time.**
 
-Playback Pages is a personal music journaling web application where users can document the songs that become part of their stories. Save meaningful tracks, write personal reflections, track moods, and organize musical memories into collections.
+Playback Pages is a personal music journaling application that lets users document songs, capture memories, organize music collections, and reflect on the moments connected to their favorite tracks.
+
+Inspired by the connection between music and personal memories, Playback Pages provides a space to turn everyday listening experiences into a collection of meaningful stories.
 
 ## ✨ Features
 
-### Music Journaling
-- **Journal Management** – Create, view, edit, and delete personal song entries.
-- **Song Selection** – Choose from sample songs to associate with journal entries.
-- **Personal Reflections** – Write about the memories, experiences, and emotions connected to each song.
-- **Mood Tracking** – Associate moods with journal entries and discover frequently recorded moods.
-- **Memory Dates** – Record when a particular musical memory happened.
+### Music Journal
+- Create, view, edit, and delete journal entries.
+- Search for songs using the Spotify Web API.
+- View song titles, artists, albums, and album artwork.
+- Record moods, dates, and personal reflections.
+- Organize journal entries into music collections.
 
-### Collections
-- **Collection Management** – Create, edit, and delete custom collections.
-- **Multiple Collections** – Organize a single journal entry into multiple collections.
-- **Collection Organization** – View the songs assigned to each collection and track collection sizes.
+### Music Collections
+- Create and manage personalized music collections.
+- Add or remove journal entries from collections.
+- Edit collection names and descriptions.
+- View the songs associated with each collection.
 
-### Dashboard & Insights
-- **Dashboard** – View journal statistics, favorite moods, collection counts, and recent entries.
-- **Search and Filtering** – Find journal entries using song titles, artists, reflections, and mood filters.
-- **Music Insights** – Explore musical habits through journal statistics, mood distribution, musical timelines, and favorite artists and albums.
-- **Personal Milestones** – Track progress through achievements based on journaling activity.
+### Insights
+- View journal statistics and listening-related insights.
+- Explore favorite moods and top artists.
+- Track journal activity through a timeline.
+- View collection and song statistics.
 
-### Settings & Personalization
-- **Profile Customization** – Personalize your display name and profile bio.
-- **Theme Preferences** – Switch between light and dark themes.
-- **Data Export** – Download a JSON backup of journal entries, collections, and profile information.
+### User Authentication
+- Register and log in using an email address and password.
+- Secure password hashing with bcrypt.
+- JWT-based authentication.
+- Protected API endpoints.
+- User-specific journal entries and collections.
+- Account-level data isolation.
 
-### Data Persistence
-- **Local Storage** – Preserve journal entries, collections, profile information, and theme preferences between browser sessions.
+### Personalization
+- Light and dark themes.
+- Customizable profile settings.
+- Responsive interface for different screen sizes.
 
 ## 🛠️ Tech Stack
 
-### Current Implementation
-- **React** – Component-based user interface
-- **Vite** – Frontend development and build tooling
-- **TypeScript** – Static typing
-- **CSS** – Styling and responsive layouts
-- **React Router** – Client-side navigation
-- **Lucide React** – Icon library
-- **Browser Local Storage** – Client-side data persistence
-
-### Planned Technologies
-- **Node.js** – JavaScript runtime for backend development
-- **Express.js** – REST API development
-- **PostgreSQL** – Relational database
-- **Prisma ORM** – Database access and management
-- **Spotify Web API** – Song search, metadata, and album artwork
+| Category | Technologies |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| Styling | CSS |
+| Routing | React Router |
+| Icons | Lucide React |
+| Backend | Node.js, Express.js, TypeScript |
+| Database | PostgreSQL |
+| ORM | Prisma |
+| Authentication | JSON Web Tokens (JWT), bcryptjs |
+| Music Data | Spotify Web API |
+| Development Tools | Git, GitHub, Thunder Client |
 
 ## 📁 Project Structure
 
 ```text
 playback-pages/
+│
 ├── client/
 │   ├── public/
 │   └── src/
-│       ├── assets/
+│       ├── api/
 │       ├── components/
-│       │   └── layout/
 │       ├── pages/
-│       │   ├── Dashboard.tsx
-│       │   ├── NewEntry.tsx
-│       │   ├── Journal.tsx
-│       │   ├── Collections.tsx
-│       │   ├── Insights.tsx
-│       │   ├── Settings.tsx
-│       │   └── PlaceholderPage.tsx
-│       ├── styles/
 │       ├── types/
 │       ├── App.tsx
-│       ├── index.css
 │       └── main.tsx
+│
+├── server/
+│   ├── prisma/
+│   │   ├── migrations/
+│   │   └── schema.prisma
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── generated/
+│   │   ├── middleware/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   └── server.ts
+│   └── .env
+│
 └── README.md
 ```
 
 ## 🚀 Getting Started
 
 ### Prerequisites
+
+Make sure you have the following installed:
+
 - Node.js
 - npm
+- PostgreSQL
 - Git
 
-### Installation
+A Spotify Developer application is also required for Spotify song search functionality.
 
-1. Clone the repository:
+### 1. Clone the Repository
 
-   ```bash
-   git clone https://github.com/lmcl-codes/playback-pages.git
-   ```
+```bash
+git clone https://github.com/YOUR_USERNAME/playback-pages.git
 
-2. Navigate to the frontend directory:
+cd playback-pages
+```
 
-   ```bash
-   cd playback-pages/client
-   ```
+### 2. Set Up the Backend
 
-3. Install dependencies:
+Navigate to the server directory:
 
-   ```bash
-   npm install
-   ```
+```bash
+cd server
+```
 
-4. Start the development server:
+Install dependencies:
 
-   ```bash
-   npm run dev
-   ```
+```bash
+npm install
+```
 
-5. Open the local URL provided by Vite in your browser.
+Create a `.env` file inside the `server` directory:
+
+```env
+DATABASE_URL="your_postgresql_connection_string"
+JWT_SECRET="your_secure_random_secret"
+
+SPOTIFY_CLIENT_ID="your_spotify_client_id"
+SPOTIFY_CLIENT_SECRET="your_spotify_client_secret"
+```
+
+Replace the placeholder values with your own credentials. Never commit your `.env` file or expose your API secrets.
+
+### Spotify API Setup
+
+To enable Spotify song search, you'll need your own Spotify Developer application.
+
+1. Visit the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard).
+2. Log in using your Spotify account.
+3. Create a new application.
+4. Copy your application's Client ID and Client Secret.
+5. Add these credentials to your `server/.env` file.
+
+Each developer should use their own Spotify API credentials. Do not share or commit your Client Secret.
+
+Run database migrations:
+
+```bash
+npx prisma migrate dev
+```
+
+Generate the Prisma Client:
+
+```bash
+npx prisma generate
+```
+
+Start the backend development server:
+
+```bash
+npm run dev
+```
+
+The backend runs at:
+
+`http://localhost:5000`
+
+### 3. Set Up the Frontend
+
+Open another terminal and navigate to the client directory:
+
+```bash
+cd client
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the frontend development server:
+
+```bash
+npm run dev
+```
+
+The frontend runs at:
+
+`http://localhost:5173`
+
+## 🔌 API Overview
+
+The backend provides REST API endpoints for managing users, journal entries, collections, and Spotify song searches.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register a new account |
+| POST | `/api/auth/login` | Authenticate a user |
+| GET | `/api/entries` | Retrieve authenticated user's entries |
+| GET | `/api/entries/:id` | Retrieve a specific entry |
+| POST | `/api/entries` | Create a journal entry |
+| PUT | `/api/entries/:id` | Update a journal entry |
+| DELETE | `/api/entries/:id` | Delete a journal entry |
+| GET | `/api/collections` | Retrieve authenticated user's collections |
+| GET | `/api/collections/:id` | Retrieve a specific collection |
+| POST | `/api/collections` | Create a collection |
+| PUT | `/api/collections/:id` | Update a collection |
+| DELETE | `/api/collections/:id` | Delete a collection |
+| GET | `/api/spotify/search` | Search for Spotify tracks |
+
+**Note:** Journal entry and collection endpoints require a valid JWT Bearer Token.
+
+## 🎨 Design
+
+Playback Pages features a nostalgic, editorial-inspired visual style that draws inspiration from music journals and scrapbook layouts.
+
+**Color Palette**
+
+| Color | Hex Code |
+|---|---|
+| Orient | `#026884` |
+| Sisal | `#D9CCBA` |
+| Breaker Bay | `#5FA0A6` |
+| Trinidad | `#E1440A` |
+| Tabasco | `#9B2F15` |
+| Background | `#F8F6F1` |
+
+**Typography**
+- Special Gothic Expanded One — Headings and branding
+- Work Sans — Body text and interface elements
+
+## 📸 Screenshots
+
+*Screenshots coming soon.*
+
+<!-- Add application screenshots here. -->
 
 ## 🗺️ Development Roadmap
 
-- [x] Set up React + Vite + TypeScript frontend
-- [x] Implement dashboard and navigation
-- [x] Implement journal entry creation, viewing, editing, and deletion
-- [x] Add song selection, personal reflections, and mood tracking
-- [x] Implement collection management
-- [x] Support assigning entries to multiple collections
-- [x] Add search and mood filtering
-- [x] Implement dashboard statistics and recent entries
-- [x] Develop Music Insights dashboard
-- [x] Add personal music milestones
-- [x] Implement profile customization and theme preferences
-- [x] Add light and dark themes
-- [x] Implement JSON data export
-- [x] Add Local Storage persistence
-- [x] Implement responsive layouts and mobile navigation
-- [ ] Integrate Spotify Web API for song search and metadata
-- [ ] Develop Express.js REST API
-- [ ] Set up PostgreSQL database and Prisma ORM
-- [ ] Implement backend-based data persistence
-- [ ] Improve validation, error handling, and testing
-- [ ] Deploy the application
+- [x] Frontend interface and navigation
+- [x] Journal entry management
+- [x] Music collections
+- [x] Insights dashboard
+- [x] Theme and profile settings
+- [x] Backend REST API
+- [x] PostgreSQL database integration
+- [x] Frontend and backend API integration
+- [x] Spotify Web API integration
+- [x] JWT authentication and user data isolation
+- [ ] Frontend authentication integration
+- [ ] Error handling and validation improvements
+- [ ] Comprehensive testing and UI/UX refinement
+- [ ] Application deployment
 
-## 📌 Project Status
+## 👩‍💻 Author
 
-**Currently under development.**
+**Lorenze Mari**
 
-Playback Pages currently has a functional frontend with journal management, collection organization, personalized music insights, and customizable settings.
+---
 
-Journal entries, collections, profile information, and theme preferences are stored locally in the browser. The current song selection uses sample data.
-
-Backend development, database integration, Spotify Web API functionality, and deployment are planned for future iterations.
-
-## 📄 License
-
-This project is currently a personal portfolio project. Licensing details will be added later.
+*Playback Pages — Your soundtrack, one page at a time.*
