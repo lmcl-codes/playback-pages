@@ -27,3 +27,8 @@ export type JournalEntry = Prisma.JournalEntryModel
  * 
  */
 export type Collection = Prisma.CollectionModel
+/**
+ * Model User
+ * 
+ */
+export type User = Prisma.UserModel

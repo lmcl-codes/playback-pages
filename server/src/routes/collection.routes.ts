@@ -1,6 +1,5 @@
-
 import { Router } from "express";
-
+import { authenticateToken } from "../middleware/auth.middleware.js";
 import {
   fetchCollections,
   fetchCollectionById,
@@ -12,18 +11,18 @@ import {
 const router = Router();
 
 // GET all collections
-router.get("/", fetchCollections);
+router.get("/", authenticateToken, fetchCollections);
 
 // GET a collection by ID
-router.get("/:id", fetchCollectionById);
+router.get("/:id", authenticateToken, fetchCollectionById);
 
 // POST a new collection
-router.post("/", addCollection);
+router.post("/", authenticateToken, addCollection);
 
 // PUT an existing collection
-router.put("/:id", editCollection);
+router.put("/:id", authenticateToken, editCollection);
 
 // DELETE a collection
-router.delete("/:id", removeCollection);
+router.delete("/:id", authenticateToken, removeCollection);
 
 export default router;

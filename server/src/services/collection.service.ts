@@ -1,9 +1,10 @@
-
 import prisma from "../config/database.js";
 
-// Get all collections
-export const getAllCollections = async () => {
+export const getAllCollections = async (userId: string) => {
   return prisma.collection.findMany({
+    where: {
+      userId,
+    },
     include: {
       entries: true,
     },
@@ -13,31 +14,42 @@ export const getAllCollections = async () => {
   });
 };
 
-// Get a collection by ID
-export const getCollectionById = async (id: string) => {
-  return prisma.collection.findUnique({
-    where: { id },
+export const getCollectionById = async (
+  id: string,
+  userId: string
+) => {
+  return prisma.collection.findFirst({
+    where: {
+      id,
+      userId,
+    },
     include: {
       entries: true,
     },
   });
 };
 
-// Create a new collection
-export const createCollection = async (data: {
-  name: string;
-  description?: string | null;
-  entryIds?: string[];
-}) => {
+export const createCollection = async (
+  userId: string,
+  data: {
+    name: string;
+    description?: string | null;
+    entryIds?: string[];
+  }
+) => {
   const { entryIds, ...collectionData } = data;
 
   return prisma.collection.create({
     data: {
       ...collectionData,
+      userId,
       ...(entryIds && entryIds.length > 0
         ? {
             entries: {
-              connect: entryIds.map((id) => ({ id })),
+              connect: entryIds.map((id) => ({
+                id,
+                userId,
+              })),
             },
           }
         : {}),
@@ -48,9 +60,9 @@ export const createCollection = async (data: {
   });
 };
 
- // Update an existing collection
 export const updateCollection = async (
   id: string,
+  userId: string,
   data: {
     name?: string;
     description?: string | null;
@@ -60,13 +72,19 @@ export const updateCollection = async (
   const { entryIds, ...collectionData } = data;
 
   return prisma.collection.update({
-    where: { id },
+    where: {
+      id,
+      userId,
+    },
     data: {
       ...collectionData,
       ...(entryIds !== undefined
         ? {
             entries: {
-              set: entryIds.map((entryId) => ({ id: entryId })),
+              set: entryIds.map((entryId) => ({
+                id: entryId,
+                userId,
+              })),
             },
           }
         : {}),
@@ -77,9 +95,18 @@ export const updateCollection = async (
   });
 };
 
- // Delete a collection
-export const deleteCollection = async (id: string) => {
-  return prisma.collection.delete({
-    where: { id },
+export const deleteCollection = async (
+  id: string,
+  userId: string
+) => {
+  const result = await prisma.collection.deleteMany({
+    where: {
+      id,
+      userId,
+    },
   });
+
+  if (result.count === 0) {
+    throw new Error("RECORD_NOT_FOUND");
+  }
 };

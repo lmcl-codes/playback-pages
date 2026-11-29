@@ -10,4 +10,5 @@
  */
 export type * from './models/JournalEntry.js'
 export type * from './models/Collection.js'
+export type * from './models/User.js'
 export type * from './commonInputTypes.js'

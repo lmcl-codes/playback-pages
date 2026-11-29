@@ -1,6 +1,5 @@
-
 import type { Request, Response } from "express";
-
+import type { AuthenticatedRequest } from "../middleware/auth.middleware.js";
 import {
   getAllCollections,
   getCollectionById,
@@ -67,15 +66,17 @@ const isRecordNotFoundError = (error: unknown): boolean => {
   return (
     typeof error === "object" &&
     error !== null &&
-    "code" in error &&
-    error.code === "P2025"
+    (
+      ("code" in error && error.code === "P2025") ||
+      ("message" in error && error.message === "RECORD_NOT_FOUND")
+    )
   );
 };
 
 // Get all collections
-export const fetchCollections = async (_req: Request, res: Response) => {
+export const fetchCollections = async (req: AuthenticatedRequest, res: Response) => {
   try {
-    const collections = await getAllCollections();
+    const collections = await getAllCollections(req.userId!);
 
     res.status(200).json(collections);
   } catch (error) {
@@ -86,7 +87,7 @@ export const fetchCollections = async (_req: Request, res: Response) => {
 
 // Get a collection by ID
 export const fetchCollectionById = async (
-  req: Request,
+  req: AuthenticatedRequest,
   res: Response
 ) => {
   try {
@@ -97,7 +98,7 @@ export const fetchCollectionById = async (
       return;
     }
 
-    const collection = await getCollectionById(id);
+    const collection = await getCollectionById(id, req.userId!);
 
     if (!collection) {
       res.status(404).json({ message: "Collection not found." });
@@ -112,7 +113,7 @@ export const fetchCollectionById = async (
 };
 
  // Create a new collection
-export const addCollection = async (req: Request, res: Response) => {
+export const addCollection = async (req: AuthenticatedRequest, res: Response) => {
   try {
     const validationError = validateCollectionData(req.body);
 
@@ -121,7 +122,7 @@ export const addCollection = async (req: Request, res: Response) => {
       return;
     }
 
-    const collection = await createCollection({
+    const collection = await createCollection(req.userId!, {
       name: req.body.name,
       description: req.body.description,
       entryIds: req.body.entryIds,
@@ -142,7 +143,7 @@ export const addCollection = async (req: Request, res: Response) => {
 };
 
  // Update an existing collection
-export const editCollection = async (req: Request, res: Response) => {
+export const editCollection = async (req: AuthenticatedRequest, res: Response) => {
   try {
     const id = req.params.id;
 
@@ -158,7 +159,7 @@ export const editCollection = async (req: Request, res: Response) => {
       return;
     }
 
-    const collection = await updateCollection(id, {
+    const collection = await updateCollection(id, req.userId!, {
       ...(req.body.name !== undefined && {
         name: req.body.name,
       }),
@@ -176,7 +177,7 @@ export const editCollection = async (req: Request, res: Response) => {
     const id = req.params.id;
 
     if (typeof id === "string") {
-      const existingCollection = await getCollectionById(id);
+      const existingCollection = await getCollectionById(id, req.userId!);
 
       if (existingCollection) {
         res.status(400).json({
@@ -196,7 +197,7 @@ export const editCollection = async (req: Request, res: Response) => {
 };
 
  // Delete a collection
-export const removeCollection = async (req: Request, res: Response) => {
+export const removeCollection = async (req: AuthenticatedRequest, res: Response) => {
   try {
     const id = req.params.id;
 
@@ -205,7 +206,7 @@ export const removeCollection = async (req: Request, res: Response) => {
       return;
     }
 
-    await deleteCollection(id);
+    await deleteCollection(id, req.userId!);
 
     res.status(200).json({
       message: "Collection deleted successfully.",

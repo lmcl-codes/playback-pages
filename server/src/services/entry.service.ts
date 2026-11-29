@@ -1,8 +1,10 @@
-
 import prisma from "../config/database.js";
 
-export const getAllEntries = async () => {
+export const getAllEntries = async (userId: string) => {
   return prisma.journalEntry.findMany({
+    where: {
+      userId,
+    },
     include: {
       collections: true,
     },
@@ -12,34 +14,46 @@ export const getAllEntries = async () => {
   });
 };
 
-export const getEntryById = async (id: string) => {
-  return prisma.journalEntry.findUnique({
-    where: { id },
+export const getEntryById = async (
+  id: string,
+  userId: string
+) => {
+  return prisma.journalEntry.findFirst({
+    where: {
+      id,
+      userId,
+    },
     include: {
       collections: true,
     },
   });
 };
 
-
-export const createEntry = async (data: {
-  title: string;
-  artist: string;
-  album?: string | null;
-  artwork?: string | null;
-  mood: string;
-  date: Date;
-  reflection: string;
-  collectionIds?: string[];
-}) => {
+export const createEntry = async (
+  userId: string,
+  data: {
+    title: string;
+    artist: string;
+    album?: string | null;
+    artwork?: string | null;
+    mood: string;
+    date: Date;
+    reflection: string;
+    collectionIds?: string[];
+  }
+) => {
   const { collectionIds, ...entryData } = data;
 
   return prisma.journalEntry.create({
     data: {
       ...entryData,
+      userId,
       ...(collectionIds?.length && {
         collections: {
-          connect: collectionIds.map((id) => ({ id })),
+          connect: collectionIds.map((id) => ({
+            id,
+            userId,
+          })),
         },
       }),
     },
@@ -51,6 +65,7 @@ export const createEntry = async (data: {
 
 export const updateEntry = async (
   id: string,
+  userId: string,
   data: {
     title?: string;
     artist?: string;
@@ -61,18 +76,41 @@ export const updateEntry = async (
     reflection?: string;
   }
 ) => {
-  return prisma.journalEntry.update({
-    where: { id },
+  const result = await prisma.journalEntry.updateMany({
+    where: {
+      id,
+      userId,
+    },
     data,
+  });
+
+  if (result.count === 0) {
+    throw new Error("RECORD_NOT_FOUND");
+  }
+
+  return prisma.journalEntry.findFirst({
+    where: {
+      id,
+      userId,
+    },
     include: {
       collections: true,
     },
   });
 };
 
-export const deleteEntry = async (id: string) => {
-  return prisma.journalEntry.delete({
-    where: { id },
+export const deleteEntry = async (
+  id: string,
+  userId: string
+) => {
+  const result = await prisma.journalEntry.deleteMany({
+    where: {
+      id,
+      userId,
+    },
   });
-};
 
+  if (result.count === 0) {
+    throw new Error("RECORD_NOT_FOUND");
+  }
+};

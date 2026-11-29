@@ -1,4 +1,3 @@
-
 import type { Request, Response } from "express";
 import {
   getAllEntries,
@@ -7,6 +6,7 @@ import {
   updateEntry,
   deleteEntry,
 } from "../services/entry.service.js";
+import type { AuthenticatedRequest } from "../middleware/auth.middleware.js";
 
 const getEntryId = (req: Request): string | null => {
   const id = req.params.id;
@@ -126,14 +126,22 @@ const isRecordNotFoundError = (error: unknown): boolean => {
   return (
     typeof error === "object" &&
     error !== null &&
-    "code" in error &&
-    error.code === "P2025"
+    (
+      ("code" in error && error.code === "P2025") ||
+      ("message" in error && error.message === "RECORD_NOT_FOUND")
+    )
   );
 };
 
-export const fetchEntries = async (_req: Request, res: Response) => {
+export const fetchEntries = async (
+  req: AuthenticatedRequest,
+  res: Response
+) => {
   try {
-    const entries = await getAllEntries();
+    const userId = req.userId!;
+
+    const entries = await getAllEntries(userId);
+
     res.status(200).json(entries);
   } catch (error) {
     console.error("Error fetching entries:", error);
@@ -141,7 +149,7 @@ export const fetchEntries = async (_req: Request, res: Response) => {
   }
 };
 
-export const fetchEntryById = async (req: Request, res: Response) => {
+export const fetchEntryById = async (req: AuthenticatedRequest, res: Response) => {
   try {
     const id = getEntryId(req);
 
@@ -150,7 +158,7 @@ export const fetchEntryById = async (req: Request, res: Response) => {
       return;
     }
 
-    const entry = await getEntryById(id);
+    const entry = await getEntryById(id, req.userId!);
 
     if (!entry) {
       res.status(404).json({ message: "Journal entry not found." });
@@ -165,7 +173,7 @@ export const fetchEntryById = async (req: Request, res: Response) => {
 };
 
 
-export const addEntry = async (req: Request, res: Response) => {
+export const addEntry = async (req: AuthenticatedRequest, res: Response) => {
   try {
     const validationError = validateEntryData(req.body);
 
@@ -174,7 +182,7 @@ export const addEntry = async (req: Request, res: Response) => {
       return;
     }
 
-    const entry = await createEntry({
+    const entry = await createEntry(req.userId!, {
       title: req.body.title,
       artist: req.body.artist,
       album: req.body.album,
@@ -199,7 +207,7 @@ export const addEntry = async (req: Request, res: Response) => {
   }
 };
 
-export const editEntry = async (req: Request, res: Response) => {
+export const editEntry = async (req: AuthenticatedRequest, res: Response) => {
   try {
     const id = getEntryId(req);
 
@@ -215,7 +223,7 @@ export const editEntry = async (req: Request, res: Response) => {
       return;
     }
 
-    const entry = await updateEntry(id, {
+    const entry = await updateEntry(id, req.userId!, {
       ...(req.body.title !== undefined && {
         title: req.body.title,
       }),
@@ -251,7 +259,7 @@ export const editEntry = async (req: Request, res: Response) => {
   }
 };
 
-export const removeEntry = async (req: Request, res: Response) => {
+export const removeEntry = async (req: AuthenticatedRequest, res: Response) => {
   try {
     const id = getEntryId(req);
 
@@ -260,7 +268,7 @@ export const removeEntry = async (req: Request, res: Response) => {
       return;
     }
 
-    await deleteEntry(id);
+    await deleteEntry(id, req.userId!);
 
     res.status(200).json({ message: "Journal entry deleted successfully." });
   } catch (error) {
@@ -273,4 +281,3 @@ export const removeEntry = async (req: Request, res: Response) => {
     res.status(500).json({ message: "Failed to delete journal entry." });
   }
 };
-

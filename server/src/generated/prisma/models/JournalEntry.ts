@@ -33,6 +33,7 @@ export type JournalEntryMinAggregateOutputType = {
   mood: string | null
   date: Date | null
   reflection: string | null
+  userId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -46,6 +47,7 @@ export type JournalEntryMaxAggregateOutputType = {
   mood: string | null
   date: Date | null
   reflection: string | null
+  userId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -59,6 +61,7 @@ export type JournalEntryCountAggregateOutputType = {
   mood: number
   date: number
   reflection: number
+  userId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -74,6 +77,7 @@ export type JournalEntryMinAggregateInputType = {
   mood?: true
   date?: true
   reflection?: true
+  userId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -87,6 +91,7 @@ export type JournalEntryMaxAggregateInputType = {
   mood?: true
   date?: true
   reflection?: true
+  userId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -100,6 +105,7 @@ export type JournalEntryCountAggregateInputType = {
   mood?: true
   date?: true
   reflection?: true
+  userId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -186,6 +192,7 @@ export type JournalEntryGroupByOutputType = {
   mood: string
   date: Date
   reflection: string
+  userId: string | null
   createdAt: Date
   updatedAt: Date
   _count: JournalEntryCountAggregateOutputType | null
@@ -220,8 +227,10 @@ export type JournalEntryWhereInput = {
   mood?: Prisma.StringFilter<"JournalEntry"> | string
   date?: Prisma.DateTimeFilter<"JournalEntry"> | Date | string
   reflection?: Prisma.StringFilter<"JournalEntry"> | string
+  userId?: Prisma.StringNullableFilter<"JournalEntry"> | string | null
   createdAt?: Prisma.DateTimeFilter<"JournalEntry"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"JournalEntry"> | Date | string
+  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   collections?: Prisma.CollectionListRelationFilter
 }
 
@@ -234,8 +243,10 @@ export type JournalEntryOrderByWithRelationInput = {
   mood?: Prisma.SortOrder
   date?: Prisma.SortOrder
   reflection?: Prisma.SortOrder
+  userId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  user?: Prisma.UserOrderByWithRelationInput
   collections?: Prisma.CollectionOrderByRelationAggregateInput
 }
 
@@ -251,8 +262,10 @@ export type JournalEntryWhereUniqueInput = Prisma.AtLeast<{
   mood?: Prisma.StringFilter<"JournalEntry"> | string
   date?: Prisma.DateTimeFilter<"JournalEntry"> | Date | string
   reflection?: Prisma.StringFilter<"JournalEntry"> | string
+  userId?: Prisma.StringNullableFilter<"JournalEntry"> | string | null
   createdAt?: Prisma.DateTimeFilter<"JournalEntry"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"JournalEntry"> | Date | string
+  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   collections?: Prisma.CollectionListRelationFilter
 }, "id">
 
@@ -265,6 +278,7 @@ export type JournalEntryOrderByWithAggregationInput = {
   mood?: Prisma.SortOrder
   date?: Prisma.SortOrder
   reflection?: Prisma.SortOrder
+  userId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.JournalEntryCountOrderByAggregateInput
@@ -284,6 +298,7 @@ export type JournalEntryScalarWhereWithAggregatesInput = {
   mood?: Prisma.StringWithAggregatesFilter<"JournalEntry"> | string
   date?: Prisma.DateTimeWithAggregatesFilter<"JournalEntry"> | Date | string
   reflection?: Prisma.StringWithAggregatesFilter<"JournalEntry"> | string
+  userId?: Prisma.StringNullableWithAggregatesFilter<"JournalEntry"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"JournalEntry"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"JournalEntry"> | Date | string
 }
@@ -299,6 +314,7 @@ export type JournalEntryCreateInput = {
   reflection: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  user?: Prisma.UserCreateNestedOneWithoutJournalEntriesInput
   collections?: Prisma.CollectionCreateNestedManyWithoutEntriesInput
 }
 
@@ -311,6 +327,7 @@ export type JournalEntryUncheckedCreateInput = {
   mood: string
   date: Date | string
   reflection: string
+  userId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   collections?: Prisma.CollectionUncheckedCreateNestedManyWithoutEntriesInput
@@ -327,6 +344,7 @@ export type JournalEntryUpdateInput = {
   reflection?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneWithoutJournalEntriesNestedInput
   collections?: Prisma.CollectionUpdateManyWithoutEntriesNestedInput
 }
 
@@ -339,6 +357,7 @@ export type JournalEntryUncheckedUpdateInput = {
   mood?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reflection?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   collections?: Prisma.CollectionUncheckedUpdateManyWithoutEntriesNestedInput
@@ -353,6 +372,7 @@ export type JournalEntryCreateManyInput = {
   mood: string
   date: Date | string
   reflection: string
+  userId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -379,6 +399,7 @@ export type JournalEntryUncheckedUpdateManyInput = {
   mood?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reflection?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -392,6 +413,7 @@ export type JournalEntryCountOrderByAggregateInput = {
   mood?: Prisma.SortOrder
   date?: Prisma.SortOrder
   reflection?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -405,6 +427,7 @@ export type JournalEntryMaxOrderByAggregateInput = {
   mood?: Prisma.SortOrder
   date?: Prisma.SortOrder
   reflection?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -418,6 +441,7 @@ export type JournalEntryMinOrderByAggregateInput = {
   mood?: Prisma.SortOrder
   date?: Prisma.SortOrder
   reflection?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -482,6 +506,48 @@ export type JournalEntryUncheckedUpdateManyWithoutCollectionsNestedInput = {
   deleteMany?: Prisma.JournalEntryScalarWhereInput | Prisma.JournalEntryScalarWhereInput[]
 }
 
+export type JournalEntryCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.JournalEntryCreateWithoutUserInput, Prisma.JournalEntryUncheckedCreateWithoutUserInput> | Prisma.JournalEntryCreateWithoutUserInput[] | Prisma.JournalEntryUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.JournalEntryCreateOrConnectWithoutUserInput | Prisma.JournalEntryCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.JournalEntryCreateManyUserInputEnvelope
+  connect?: Prisma.JournalEntryWhereUniqueInput | Prisma.JournalEntryWhereUniqueInput[]
+}
+
+export type JournalEntryUncheckedCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.JournalEntryCreateWithoutUserInput, Prisma.JournalEntryUncheckedCreateWithoutUserInput> | Prisma.JournalEntryCreateWithoutUserInput[] | Prisma.JournalEntryUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.JournalEntryCreateOrConnectWithoutUserInput | Prisma.JournalEntryCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.JournalEntryCreateManyUserInputEnvelope
+  connect?: Prisma.JournalEntryWhereUniqueInput | Prisma.JournalEntryWhereUniqueInput[]
+}
+
+export type JournalEntryUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.JournalEntryCreateWithoutUserInput, Prisma.JournalEntryUncheckedCreateWithoutUserInput> | Prisma.JournalEntryCreateWithoutUserInput[] | Prisma.JournalEntryUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.JournalEntryCreateOrConnectWithoutUserInput | Prisma.JournalEntryCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.JournalEntryUpsertWithWhereUniqueWithoutUserInput | Prisma.JournalEntryUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.JournalEntryCreateManyUserInputEnvelope
+  set?: Prisma.JournalEntryWhereUniqueInput | Prisma.JournalEntryWhereUniqueInput[]
+  disconnect?: Prisma.JournalEntryWhereUniqueInput | Prisma.JournalEntryWhereUniqueInput[]
+  delete?: Prisma.JournalEntryWhereUniqueInput | Prisma.JournalEntryWhereUniqueInput[]
+  connect?: Prisma.JournalEntryWhereUniqueInput | Prisma.JournalEntryWhereUniqueInput[]
+  update?: Prisma.JournalEntryUpdateWithWhereUniqueWithoutUserInput | Prisma.JournalEntryUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.JournalEntryUpdateManyWithWhereWithoutUserInput | Prisma.JournalEntryUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.JournalEntryScalarWhereInput | Prisma.JournalEntryScalarWhereInput[]
+}
+
+export type JournalEntryUncheckedUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.JournalEntryCreateWithoutUserInput, Prisma.JournalEntryUncheckedCreateWithoutUserInput> | Prisma.JournalEntryCreateWithoutUserInput[] | Prisma.JournalEntryUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.JournalEntryCreateOrConnectWithoutUserInput | Prisma.JournalEntryCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.JournalEntryUpsertWithWhereUniqueWithoutUserInput | Prisma.JournalEntryUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.JournalEntryCreateManyUserInputEnvelope
+  set?: Prisma.JournalEntryWhereUniqueInput | Prisma.JournalEntryWhereUniqueInput[]
+  disconnect?: Prisma.JournalEntryWhereUniqueInput | Prisma.JournalEntryWhereUniqueInput[]
+  delete?: Prisma.JournalEntryWhereUniqueInput | Prisma.JournalEntryWhereUniqueInput[]
+  connect?: Prisma.JournalEntryWhereUniqueInput | Prisma.JournalEntryWhereUniqueInput[]
+  update?: Prisma.JournalEntryUpdateWithWhereUniqueWithoutUserInput | Prisma.JournalEntryUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.JournalEntryUpdateManyWithWhereWithoutUserInput | Prisma.JournalEntryUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.JournalEntryScalarWhereInput | Prisma.JournalEntryScalarWhereInput[]
+}
+
 export type JournalEntryCreateWithoutCollectionsInput = {
   id?: string
   title: string
@@ -493,6 +559,7 @@ export type JournalEntryCreateWithoutCollectionsInput = {
   reflection: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  user?: Prisma.UserCreateNestedOneWithoutJournalEntriesInput
 }
 
 export type JournalEntryUncheckedCreateWithoutCollectionsInput = {
@@ -504,6 +571,7 @@ export type JournalEntryUncheckedCreateWithoutCollectionsInput = {
   mood: string
   date: Date | string
   reflection: string
+  userId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -541,8 +609,63 @@ export type JournalEntryScalarWhereInput = {
   mood?: Prisma.StringFilter<"JournalEntry"> | string
   date?: Prisma.DateTimeFilter<"JournalEntry"> | Date | string
   reflection?: Prisma.StringFilter<"JournalEntry"> | string
+  userId?: Prisma.StringNullableFilter<"JournalEntry"> | string | null
   createdAt?: Prisma.DateTimeFilter<"JournalEntry"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"JournalEntry"> | Date | string
+}
+
+export type JournalEntryCreateWithoutUserInput = {
+  id?: string
+  title: string
+  artist: string
+  album?: string | null
+  artwork?: string | null
+  mood: string
+  date: Date | string
+  reflection: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  collections?: Prisma.CollectionCreateNestedManyWithoutEntriesInput
+}
+
+export type JournalEntryUncheckedCreateWithoutUserInput = {
+  id?: string
+  title: string
+  artist: string
+  album?: string | null
+  artwork?: string | null
+  mood: string
+  date: Date | string
+  reflection: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  collections?: Prisma.CollectionUncheckedCreateNestedManyWithoutEntriesInput
+}
+
+export type JournalEntryCreateOrConnectWithoutUserInput = {
+  where: Prisma.JournalEntryWhereUniqueInput
+  create: Prisma.XOR<Prisma.JournalEntryCreateWithoutUserInput, Prisma.JournalEntryUncheckedCreateWithoutUserInput>
+}
+
+export type JournalEntryCreateManyUserInputEnvelope = {
+  data: Prisma.JournalEntryCreateManyUserInput | Prisma.JournalEntryCreateManyUserInput[]
+  skipDuplicates?: boolean
+}
+
+export type JournalEntryUpsertWithWhereUniqueWithoutUserInput = {
+  where: Prisma.JournalEntryWhereUniqueInput
+  update: Prisma.XOR<Prisma.JournalEntryUpdateWithoutUserInput, Prisma.JournalEntryUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.JournalEntryCreateWithoutUserInput, Prisma.JournalEntryUncheckedCreateWithoutUserInput>
+}
+
+export type JournalEntryUpdateWithWhereUniqueWithoutUserInput = {
+  where: Prisma.JournalEntryWhereUniqueInput
+  data: Prisma.XOR<Prisma.JournalEntryUpdateWithoutUserInput, Prisma.JournalEntryUncheckedUpdateWithoutUserInput>
+}
+
+export type JournalEntryUpdateManyWithWhereWithoutUserInput = {
+  where: Prisma.JournalEntryScalarWhereInput
+  data: Prisma.XOR<Prisma.JournalEntryUpdateManyMutationInput, Prisma.JournalEntryUncheckedUpdateManyWithoutUserInput>
 }
 
 export type JournalEntryUpdateWithoutCollectionsInput = {
@@ -556,6 +679,7 @@ export type JournalEntryUpdateWithoutCollectionsInput = {
   reflection?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneWithoutJournalEntriesNestedInput
 }
 
 export type JournalEntryUncheckedUpdateWithoutCollectionsInput = {
@@ -567,11 +691,67 @@ export type JournalEntryUncheckedUpdateWithoutCollectionsInput = {
   mood?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reflection?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type JournalEntryUncheckedUpdateManyWithoutCollectionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  artist?: Prisma.StringFieldUpdateOperationsInput | string
+  album?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  artwork?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mood?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reflection?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type JournalEntryCreateManyUserInput = {
+  id?: string
+  title: string
+  artist: string
+  album?: string | null
+  artwork?: string | null
+  mood: string
+  date: Date | string
+  reflection: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type JournalEntryUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  artist?: Prisma.StringFieldUpdateOperationsInput | string
+  album?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  artwork?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mood?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reflection?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  collections?: Prisma.CollectionUpdateManyWithoutEntriesNestedInput
+}
+
+export type JournalEntryUncheckedUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  artist?: Prisma.StringFieldUpdateOperationsInput | string
+  album?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  artwork?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mood?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reflection?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  collections?: Prisma.CollectionUncheckedUpdateManyWithoutEntriesNestedInput
+}
+
+export type JournalEntryUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   artist?: Prisma.StringFieldUpdateOperationsInput | string
@@ -624,8 +804,10 @@ export type JournalEntrySelect<ExtArgs extends runtime.Types.Extensions.Internal
   mood?: boolean
   date?: boolean
   reflection?: boolean
+  userId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  user?: boolean | Prisma.JournalEntry$userArgs<ExtArgs>
   collections?: boolean | Prisma.JournalEntry$collectionsArgs<ExtArgs>
   _count?: boolean | Prisma.JournalEntryCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["journalEntry"]>
@@ -639,8 +821,10 @@ export type JournalEntrySelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   mood?: boolean
   date?: boolean
   reflection?: boolean
+  userId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  user?: boolean | Prisma.JournalEntry$userArgs<ExtArgs>
 }, ExtArgs["result"]["journalEntry"]>
 
 export type JournalEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -652,8 +836,10 @@ export type JournalEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   mood?: boolean
   date?: boolean
   reflection?: boolean
+  userId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  user?: boolean | Prisma.JournalEntry$userArgs<ExtArgs>
 }, ExtArgs["result"]["journalEntry"]>
 
 export type JournalEntrySelectScalar = {
@@ -665,21 +851,28 @@ export type JournalEntrySelectScalar = {
   mood?: boolean
   date?: boolean
   reflection?: boolean
+  userId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type JournalEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "artist" | "album" | "artwork" | "mood" | "date" | "reflection" | "createdAt" | "updatedAt", ExtArgs["result"]["journalEntry"]>
+export type JournalEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "artist" | "album" | "artwork" | "mood" | "date" | "reflection" | "userId" | "createdAt" | "updatedAt", ExtArgs["result"]["journalEntry"]>
 export type JournalEntryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.JournalEntry$userArgs<ExtArgs>
   collections?: boolean | Prisma.JournalEntry$collectionsArgs<ExtArgs>
   _count?: boolean | Prisma.JournalEntryCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type JournalEntryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type JournalEntryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type JournalEntryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.JournalEntry$userArgs<ExtArgs>
+}
+export type JournalEntryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.JournalEntry$userArgs<ExtArgs>
+}
 
 export type $JournalEntryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "JournalEntry"
   objects: {
+    user: Prisma.$UserPayload<ExtArgs> | null
     collections: Prisma.$CollectionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -691,6 +884,7 @@ export type $JournalEntryPayload<ExtArgs extends runtime.Types.Extensions.Intern
     mood: string
     date: Date
     reflection: string
+    userId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["journalEntry"]>
@@ -1087,6 +1281,7 @@ readonly fields: JournalEntryFieldRefs;
  */
 export interface Prisma__JournalEntryClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  user<T extends Prisma.JournalEntry$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JournalEntry$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   collections<T extends Prisma.JournalEntry$collectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JournalEntry$collectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CollectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1125,6 +1320,7 @@ export interface JournalEntryFieldRefs {
   readonly mood: Prisma.FieldRef<"JournalEntry", 'String'>
   readonly date: Prisma.FieldRef<"JournalEntry", 'DateTime'>
   readonly reflection: Prisma.FieldRef<"JournalEntry", 'String'>
+  readonly userId: Prisma.FieldRef<"JournalEntry", 'String'>
   readonly createdAt: Prisma.FieldRef<"JournalEntry", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"JournalEntry", 'DateTime'>
 }
@@ -1381,6 +1577,10 @@ export type JournalEntryCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Ex
    */
   data: Prisma.JournalEntryCreateManyInput | Prisma.JournalEntryCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JournalEntryIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1451,6 +1651,10 @@ export type JournalEntryUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Ex
    * Limit how many JournalEntries to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JournalEntryIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1517,6 +1721,25 @@ export type JournalEntryDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Limit how many JournalEntries to delete.
    */
   limit?: number
+}
+
+/**
+ * JournalEntry.user
+ */
+export type JournalEntry$userArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**
