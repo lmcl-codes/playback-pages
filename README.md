@@ -103,7 +103,7 @@ A Spotify Developer application is also required for Spotify song search functio
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/playback-pages.git
+git clone https://github.com/lmcl-codes/playback-pages.git
 
 cd playback-pages
 ```
