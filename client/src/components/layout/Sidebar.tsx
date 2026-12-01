@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import {
   House,
@@ -8,9 +7,12 @@ import {
   Settings,
   Menu,
   X,
+  LogOut
 } from "lucide-react";
 
 import { NavLink } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 
 const navigationItems = [
   { label: "Dashboard", icon: House, path: "/" },
@@ -21,6 +23,15 @@ const navigationItems = [
 
 function Sidebar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    closeMenu();
+    navigate("/login", { replace: true });
+  };
 
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -81,6 +92,15 @@ function Sidebar() {
             <Settings size={19} strokeWidth={1.8} />
             <span>Settings</span>
           </NavLink>
+
+          <button
+            type="button"
+            className="nav-link logout-link"
+            onClick={handleLogout}
+          >
+            <LogOut size={19} strokeWidth={1.8} />
+            <span>Log Out</span>
+          </button>
         </div>
       </div>
     </aside>

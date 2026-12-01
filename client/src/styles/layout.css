@@ -90,6 +90,20 @@
   font-weight: 600;
 }
 
+.logout-link {
+  width: 100%;
+  margin-top: 8px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-family: var(--font-body);
+}
+
+.logout-link:hover {
+  background-color: rgba(225, 68, 10, 0.08);
+  color: var(--color-trinidad);
+}
+
 .sidebar-bottom {
   margin-top: 30px;
 }

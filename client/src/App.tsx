@@ -3,6 +3,10 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 import Sidebar from "./components/layout/Sidebar";
+import ProtectedRoute from "./components/ProtectedRoute";
+
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 import Journal from "./pages/Journal";
 import Dashboard from "./pages/Dashboard";
 import NewEntry from "./pages/NewEntry";
@@ -16,12 +20,15 @@ import type { Collection } from "./types/Collection";
 
 import { getEntries } from "./api/entryApi";
 import { getCollections } from "./api/collectionApi";
+import { useAuth } from "./context/AuthContext";
 
 import "./styles/layout.css";
 import "./styles/entry.css";
 import "./styles/journal.css";
 
 function App() {
+  const { isAuthenticated } = useAuth();
+
   const [theme, setTheme] = useState(
     () => localStorage.getItem("playback-pages-theme") || "light"
   );
@@ -35,6 +42,12 @@ function App() {
   }, [theme]);
 
   useEffect(() => {
+    if (!isAuthenticated) {
+      setEntries([]);
+      setCollections([]);
+      return;
+    }
+
     const loadData = async () => {
       try {
         const [entriesData, collectionsData] = await Promise.all([
@@ -50,7 +63,7 @@ function App() {
     };
 
     loadData();
-  }, []);
+  }, [isAuthenticated]);
 
   const handleDeleteEntry = (id: string) => {
     setEntries((prevEntries) =>
@@ -68,88 +81,100 @@ function App() {
 
   return (
     <BrowserRouter>
-      <div className="app-layout">
-        <Sidebar />
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
 
-        <div className="main-content">
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <Dashboard
-                  entries={entries}
-                  collections={collections}
-                />
-              }
-            />
+        <Route element={<ProtectedRoute />}>
+          <Route
+            path="*"
+            element={
+              <div className="app-layout">
+                <Sidebar />
 
-            <Route
-              path="/journal"
-              element={
-                <Journal
-                  entries={entries}
-                  onDeleteEntry={handleDeleteEntry}
-                  onUpdateEntry={handleUpdateEntry}
-                />
-              }
-            />
+                <div className="main-content">
+                  <Routes>
+                    <Route
+                      path="/"
+                      element={
+                        <Dashboard
+                          entries={entries}
+                          collections={collections}
+                        />
+                      }
+                    />
 
-            <Route
-              path="/journal/new"
-              element={
-                <NewEntry
-                  setEntries={setEntries}
-                  collections={collections}
-                />
-              }
-            />
+                    <Route
+                      path="/journal"
+                      element={
+                        <Journal
+                          entries={entries}
+                          onDeleteEntry={handleDeleteEntry}
+                          onUpdateEntry={handleUpdateEntry}
+                        />
+                      }
+                    />
 
-            <Route
-              path="/collections"
-              element={
-                <Collections
-                  collections={collections}
-                  setCollections={setCollections}
-                  entries={entries}
-                  setEntries={setEntries}
-                />
-              }
-            />
+                    <Route
+                      path="/journal/new"
+                      element={
+                        <NewEntry
+                          setEntries={setEntries}
+                          collections={collections}
+                        />
+                      }
+                    />
 
-            <Route
-              path="/insights"
-              element={
-                <Insights
-                  entries={entries}
-                  collections={collections}
-                />
-              }
-            />
+                    <Route
+                      path="/collections"
+                      element={
+                        <Collections
+                          collections={collections}
+                          setCollections={setCollections}
+                          entries={entries}
+                          setEntries={setEntries}
+                        />
+                      }
+                    />
 
-            <Route
-              path="/settings"
-              element={
-                <Settings
-                  entries={entries}
-                  collections={collections}
-                  theme={theme}
-                  setTheme={setTheme}
-                />
-              }
-            />
+                    <Route
+                      path="/insights"
+                      element={
+                        <Insights
+                          entries={entries}
+                          collections={collections}
+                        />
+                      }
+                    />
 
-            <Route
-              path="*"
-              element={
-                <PlaceholderPage
-                  title="Page not found"
-                  description="Looks like this page hasn't been written yet."
-                />
-              }
-            />
-          </Routes>
-        </div>
-      </div>
+                    <Route
+                      path="/settings"
+                      element={
+                        <Settings
+                          entries={entries}
+                          collections={collections}
+                          theme={theme}
+                          setTheme={setTheme}
+                        />
+                      }
+                    />
+
+                    <Route
+                      path="*"
+                      element={
+                        <PlaceholderPage
+                          title="Page not found"
+                          description="Looks like this page hasn't been written yet."
+                        />
+                      }
+                    />
+                  </Routes>
+                </div>
+              </div>
+            }
+          />
+        </Route>
+      </Routes>
     </BrowserRouter>
   );
 }
