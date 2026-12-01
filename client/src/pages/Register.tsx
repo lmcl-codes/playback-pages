@@ -23,7 +23,7 @@ const Register = () => {
       return;
     }
 
-    if (password.length < 8) {
+    if (password.trim().length < 8) {
       setError("Password must be at least 8 characters.");
       return;
     }
@@ -31,7 +31,7 @@ const Register = () => {
     setIsLoading(true);
 
     try {
-      await register(email, password);
+      await register(email.trim().toLowerCase(), password);
       navigate("/", { replace: true });
     } catch (error) {
       setError(

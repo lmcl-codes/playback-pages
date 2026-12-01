@@ -26,6 +26,15 @@ export const apiRequest = async <T>(
   const data = await response.json().catch(() => null);
 
   if (!response.ok) {
+    if (
+      response.status === 401 &&
+      token &&
+      endpoint !== "/auth/login" &&
+      endpoint !== "/auth/register"
+    ) {
+      window.dispatchEvent(new Event("auth:unauthorized"));
+    }
+
     throw new Error(
       data?.message || "Something went wrong with the API request."
     );

@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { useEffect, useState } from "react";
 
@@ -35,6 +34,7 @@ function App() {
 
   const [entries, setEntries] = useState<JournalEntry[]>([]);
   const [collections, setCollections] = useState<Collection[]>([]);
+  const [isDataLoading, setIsDataLoading] = useState(true);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -45,10 +45,13 @@ function App() {
     if (!isAuthenticated) {
       setEntries([]);
       setCollections([]);
+      setIsDataLoading(false);
       return;
     }
 
     const loadData = async () => {
+      setIsDataLoading(true);
+
       try {
         const [entriesData, collectionsData] = await Promise.all([
           getEntries(),
@@ -59,6 +62,8 @@ function App() {
         setCollections(collectionsData);
       } catch (error) {
         console.error("Failed to load application data:", error);
+      } finally {
+        setIsDataLoading(false);
       }
     };
 
@@ -100,6 +105,7 @@ function App() {
                         <Dashboard
                           entries={entries}
                           collections={collections}
+                          isDataLoading={isDataLoading}
                         />
                       }
                     />
@@ -111,6 +117,7 @@ function App() {
                           entries={entries}
                           onDeleteEntry={handleDeleteEntry}
                           onUpdateEntry={handleUpdateEntry}
+                          isDataLoading={isDataLoading}
                         />
                       }
                     />
@@ -133,6 +140,7 @@ function App() {
                           setCollections={setCollections}
                           entries={entries}
                           setEntries={setEntries}
+                          isDataLoading={isDataLoading}
                         />
                       }
                     />
@@ -143,6 +151,7 @@ function App() {
                         <Insights
                           entries={entries}
                           collections={collections}
+                          isDataLoading={isDataLoading}
                         />
                       }
                     />

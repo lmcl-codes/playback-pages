@@ -20,9 +20,10 @@ type JournalProps = {
   entries: JournalEntry[];
   onDeleteEntry: (id: string) => void;
   onUpdateEntry: (updatedEntry: JournalEntry) => void;
+  isDataLoading: boolean;
 };
 
-function Journal({ entries, onDeleteEntry, onUpdateEntry }: JournalProps) {
+function Journal({ entries, onDeleteEntry, onUpdateEntry, isDataLoading }: JournalProps) {
   const navigate = useNavigate();
   const location = useLocation();
   const [search, setSearch] = useState("");
@@ -113,7 +114,11 @@ function Journal({ entries, onDeleteEntry, onUpdateEntry }: JournalProps) {
         <span>Newest first</span>
       </div>
 
-      {filteredEntries.length > 0 ? (
+      {isDataLoading ? (
+        <div className="journal-empty">
+          <p>Loading your journal...</p>
+        </div>
+      ) : filteredEntries.length > 0 ? (
         <div className="journal-grid">
           {filteredEntries.map((entry) => (
             <article className="journal-card" key={entry.id}>

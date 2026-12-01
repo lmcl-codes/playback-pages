@@ -58,3 +58,14 @@ export const loginUser = async (
     createdAt: user.createdAt,
   };
 };
+
+export const getUserById = async (userId: string) => {
+  return prisma.user.findUnique({
+    where: { id: userId },
+    select: {
+      id: true,
+      email: true,
+      createdAt: true,
+    },
+  });
+};

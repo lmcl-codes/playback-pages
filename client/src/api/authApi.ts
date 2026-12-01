@@ -31,3 +31,7 @@ export const loginUser = async (
     body: JSON.stringify({ email, password }),
   });
 };
+
+export const getCurrentUser = async (): Promise<{ user: AuthUser }> => {
+  return apiRequest<{ user: AuthUser }>("/auth/me");
+};

@@ -1,13 +1,14 @@
 import {
   createContext,
   useContext,
+  useEffect,
   useState,
 } from "react";
 
 import type { ReactNode } from "react";
 
 import type { AuthUser } from "../api/authApi";
-import { loginUser, registerUser } from "../api/authApi";
+import { loginUser, registerUser, getCurrentUser } from "../api/authApi";
 import {
   getToken,
   setToken,
@@ -17,6 +18,7 @@ import {
 interface AuthContextType {
   user: AuthUser | null;
   isAuthenticated: boolean;
+  isLoading: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (email: string, password: string) => Promise<void>;
   logout: () => void;
@@ -32,6 +34,59 @@ export const AuthProvider = ({
   const [token, setAuthToken] = useState<string | null>(
     () => getToken()
   );
+  const [isLoading, setIsLoading] = useState(true);
+  useEffect(() => {
+    const handleUnauthorized = () => {
+      removeToken();
+      sessionStorage.removeItem("playback-pages-user");
+
+      setAuthToken(null);
+      setUser(null);
+    };
+
+    window.addEventListener(
+      "auth:unauthorized",
+      handleUnauthorized
+    );
+
+    return () => {
+      window.removeEventListener(
+        "auth:unauthorized",
+        handleUnauthorized
+      );
+    };
+  }, []);
+  useEffect(() => {
+    const verifySession = async () => {
+      const storedToken = getToken();
+
+      if (!storedToken) {
+        setIsLoading(false);
+        return;
+      }
+
+      try {
+        const response = await getCurrentUser();
+
+        setUser(response.user);
+
+        sessionStorage.setItem(
+          "playback-pages-user",
+          JSON.stringify(response.user)
+        );
+      } catch {
+        removeToken();
+        sessionStorage.removeItem("playback-pages-user");
+
+        setAuthToken(null);
+        setUser(null);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    verifySession();
+  }, []);
 
   const [user, setUser] = useState<AuthUser | null>(() => {
     const storedUser = sessionStorage.getItem(
@@ -80,6 +135,7 @@ export const AuthProvider = ({
       value={{
         user,
         isAuthenticated: Boolean(token),
+        isLoading,
         login,
         register,
         logout,

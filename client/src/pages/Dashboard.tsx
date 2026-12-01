@@ -1,4 +1,3 @@
-
 import StatsCards from "../components/layout/StatsCards";
 import RecentEntries from "../components/layout/RecentEntries";
 import { useNavigate } from "react-router-dom";
@@ -8,9 +7,10 @@ import type { Collection } from "../types/Collection";
 type DashboardProps = {
   entries: JournalEntry[];
   collections: Collection[];
+  isDataLoading: boolean;
 };
 
-function Dashboard({ entries, collections }: DashboardProps) {
+function Dashboard({ entries, collections, isDataLoading }: DashboardProps) {
   const navigate = useNavigate();
   const currentHour = new Date().getHours();
   const greeting =
@@ -36,7 +36,9 @@ function Dashboard({ entries, collections }: DashboardProps) {
       </header>
 
       <section className="welcome-section">
-        {entries.length === 0 ? (
+        {isDataLoading ? (
+          <p>Loading your journal...</p>
+        ) : entries.length === 0 ? (
           <>
             <h3>Your story starts here</h3>
             <p>

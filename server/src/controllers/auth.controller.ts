@@ -1,7 +1,11 @@
-
 import type { Request, Response } from "express";
 import jwt from "jsonwebtoken";
-import { loginUser, registerUser } from "../services/auth.service.js";
+import { loginUser, registerUser, getUserById } from "../services/auth.service.js";
+import type { AuthenticatedRequest } from "../middleware/auth.middleware.js";
+
+const isValidEmail = (email: string): boolean => {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+};
 
 export const register = async (
   req: Request,
@@ -22,7 +26,14 @@ export const register = async (
       return;
     }
 
-    if (password.length < 8) {
+    if (!isValidEmail(email.trim())) {
+      res.status(400).json({
+        message: "Please provide a valid email address.",
+      });
+      return;
+    }
+
+    if (password.trim().length < 8) {
       res.status(400).json({
         message: "Password must be at least 8 characters long.",
       });
@@ -89,6 +100,13 @@ export const login = async (
       return;
     }
 
+    if (!isValidEmail(email.trim())) {
+      res.status(400).json({
+        message: "Please provide a valid email address.",
+      });
+      return;
+    }
+
     const user = await loginUser(
       email.trim().toLowerCase(),
       password
@@ -126,6 +144,30 @@ export const login = async (
 
     res.status(500).json({
       message: "Unable to log in.",
+    });
+  }
+};
+
+export const getCurrentUser = async (
+  req: AuthenticatedRequest,
+  res: Response
+): Promise<void> => {
+  try {
+    const user = await getUserById(req.userId!);
+
+    if (!user) {
+      res.status(404).json({
+        message: "User account not found.",
+      });
+      return;
+    }
+
+    res.status(200).json({ user });
+  } catch (error) {
+    console.error("Get current user error:", error);
+
+    res.status(500).json({
+      message: "Unable to retrieve user information.",
     });
   }
 };

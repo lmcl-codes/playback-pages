@@ -1,4 +1,3 @@
-
 import type { JournalEntry } from "../types/JournalEntry";
 import type { Collection } from "../types/Collection";
 import {
@@ -11,9 +10,10 @@ import {
 type InsightsProps = {
   entries: JournalEntry[];
   collections: Collection[];
+  isDataLoading: boolean;
 };
 
-function Insights({ entries, collections }: InsightsProps) {
+function Insights({ entries, collections, isDataLoading }: InsightsProps) {
 const moodCounts = entries.reduce<Record<string, number>>(
   (counts, entry) => {
     counts[entry.mood] = (counts[entry.mood] || 0) + 1;
@@ -192,7 +192,14 @@ const maxMonthlyCount = Math.max(
         </div>
       </header>
 
+
+      {isDataLoading ? (
       <section className="insights-overview">
+        <p>Loading your insights...</p>
+      </section>
+    ) : (
+      <>
+        <section className="insights-overview">
 
         <div className="insights-stats-grid">
             {stats.map((stat) => {
@@ -366,7 +373,8 @@ const maxMonthlyCount = Math.max(
     ))}
   </div>
 </section>
-
+  </>
+)}
     </main>
   );
 }

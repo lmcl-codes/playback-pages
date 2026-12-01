@@ -11,9 +11,10 @@ type CollectionsProps = {
   setCollections: Dispatch<SetStateAction<Collection[]>>;
   entries: JournalEntry[];
   setEntries: Dispatch<SetStateAction<JournalEntry[]>>;
+  isDataLoading: boolean;
 };
 
-function Collections({ collections, setCollections, entries, setEntries }: CollectionsProps) {
+function Collections({ collections, setCollections, entries, setEntries, isDataLoading }: CollectionsProps) {
   const [showModal, setShowModal] = useState(false);
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
@@ -99,7 +100,11 @@ function Collections({ collections, setCollections, entries, setEntries }: Colle
         </button>
       </header>
 
-      {collections.length === 0 ? (
+      {isDataLoading ? (
+        <section className="collections-empty">
+          <p>Loading your collections...</p>
+        </section>
+      ) : collections.length === 0 ? (
         <section className="collections-empty">
           <Library size={36} />
           <h3>Your collections start here.</h3>
