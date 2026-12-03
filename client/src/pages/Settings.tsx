@@ -1,46 +1,50 @@
 import { useState, useEffect } from "react";
-import { UserRound, Save, Palette, Sun, Moon, Download,Database, Info } from "lucide-react";
+import { UserRound, Save, Palette, Sun, Moon, Download,Database, Info, CheckCircle } from "lucide-react";
 import type { JournalEntry } from "../types/JournalEntry";
 import type { Collection } from "../types/Collection";
+import { useAuth } from "../context/AuthContext";
+
+type UserProfile = {
+  displayName: string;
+  bio: string;
+};
 
 type SettingsProps = {
   entries: JournalEntry[];
   collections: Collection[];
   theme: string;
   setTheme: (theme: string) => void;
+  profile: UserProfile;
+  setProfile: (profile: UserProfile) => void;
 };
 
-function Settings({ entries, collections, theme, setTheme }: SettingsProps) {
-  const savedProfile = localStorage.getItem("playback-pages-profile");
+function Settings({ entries, collections, theme, setTheme, profile, setProfile, }: SettingsProps) {
+  useEffect(() => {
+    localStorage.setItem("playback-pages-theme", theme);
+  }, [theme]);
 
-useEffect(() => {
-  localStorage.setItem("playback-pages-theme", theme);
-}, [theme]);
-
-let initialProfile = {
-  displayName: "Music Lover",
-  bio: "Collecting memories, one song at a time.",
-};
-
-if (savedProfile) {
-  try {
-    initialProfile = {
-      ...initialProfile,
-      ...JSON.parse(savedProfile),
-    };
-  } catch {
-    // Use default profile if saved data is invalid.
-  }
-}
-
-const [displayName, setDisplayName] = useState(initialProfile.displayName);
-const [bio, setBio] = useState(initialProfile.bio);
+  const [displayName, setDisplayName] = useState(profile.displayName);
+  const [bio, setBio] = useState(profile.bio);
+  const [showSaveMessage, setShowSaveMessage] = useState(false);
+  const { user } = useAuth();
 
   const handleSaveProfile = () => {
-    localStorage.setItem(
-      "playback-pages-profile",
-      JSON.stringify({ displayName, bio })
-    );
+    const updatedProfile = { displayName, bio };
+
+    setProfile(updatedProfile);
+
+    if (user) {
+      localStorage.setItem(
+        `playback-pages-profile-${user.id}`,
+        JSON.stringify(updatedProfile)
+      );
+    }
+
+    setShowSaveMessage(true);
+
+    setTimeout(() => {
+      setShowSaveMessage(false);
+    }, 3000);
   };
 
   const handleExportData = () => {
@@ -69,6 +73,12 @@ const [bio, setBio] = useState(initialProfile.bio);
 
   return (
     <main className="settings-page">
+      {showSaveMessage && (
+        <div className="settings-save-notification">
+          <CheckCircle size={18} />
+          <span>Profile updated successfully!</span>
+        </div>
+      )}
       <header className="page-header">
         <div>
           <h2>Settings</h2>

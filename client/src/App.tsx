@@ -25,12 +25,48 @@ import "./styles/layout.css";
 import "./styles/entry.css";
 import "./styles/journal.css";
 
+type UserProfile = {
+  displayName: string;
+  bio: string;
+};
+
 function App() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
 
   const [theme, setTheme] = useState(
     () => localStorage.getItem("playback-pages-theme") || "light"
   );
+
+  const defaultProfile: UserProfile = {
+    displayName: "Music Lover",
+    bio: "Collecting memories, one song at a time.",
+  };
+
+  const [profile, setProfile] = useState<UserProfile>(defaultProfile);
+
+  useEffect(() => {
+    if (!user) {
+      setProfile(defaultProfile);
+      return;
+    }
+
+    const savedProfile = localStorage.getItem(
+      `playback-pages-profile-${user.id}`
+    );
+
+    if (savedProfile) {
+      try {
+        setProfile({
+          ...defaultProfile,
+          ...JSON.parse(savedProfile),
+        });
+      } catch {
+        setProfile(defaultProfile);
+      }
+    } else {
+      setProfile(defaultProfile);
+    }
+  }, [user?.id]);
 
   const [entries, setEntries] = useState<JournalEntry[]>([]);
   const [collections, setCollections] = useState<Collection[]>([]);
@@ -106,6 +142,7 @@ function App() {
                           entries={entries}
                           collections={collections}
                           isDataLoading={isDataLoading}
+                          profile={profile}
                         />
                       }
                     />
@@ -115,6 +152,7 @@ function App() {
                       element={
                         <Journal
                           entries={entries}
+                          collections={collections}
                           onDeleteEntry={handleDeleteEntry}
                           onUpdateEntry={handleUpdateEntry}
                           isDataLoading={isDataLoading}
@@ -164,6 +202,8 @@ function App() {
                           collections={collections}
                           theme={theme}
                           setTheme={setTheme}
+                          profile={profile}
+                          setProfile={setProfile}
                         />
                       }
                     />

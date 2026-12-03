@@ -129,12 +129,13 @@ const milestones = [
     description: "You started documenting your musical memories.",
     achieved: entries.length >= 1,
     detail: firstEntry
-      ? new Date(`${firstEntry.date}T00:00:00`).toLocaleDateString(
-          "en-US",
-          { month: "long", year: "numeric" }
-        )
+      ? new Date(firstEntry.date).toLocaleDateString("en-US", {
+          month: "long",
+          year: "numeric",
+          timeZone: "UTC",
+        })
       : "Not yet unlocked",
-  },
+      },
   {
     title: "Building My Playlist",
     description: "You've journaled 10 songs.",
@@ -164,11 +165,11 @@ const monthlyActivity = Array.from({ length: 6 }, (_, index) => {
   const year = date.getFullYear();
 
   const count = entries.filter((entry) => {
-    const entryDate = new Date(`${entry.date}T00:00:00`);
+    const entryDate = new Date(entry.date);
 
     return (
-      entryDate.getMonth() === month &&
-      entryDate.getFullYear() === year
+      entryDate.getUTCMonth() === month &&
+      entryDate.getUTCFullYear() === year
     );
   }).length;
 

@@ -289,3 +289,38 @@
   font-weight: 600;
   color: var(--color-breaker-bay);
 }
+
+.settings-save-notification {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-breaker-bay);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  font-size: 13px;
+  animation: notification-slide-in 0.3s ease;
+}
+
+.settings-save-notification svg {
+  color: var(--color-orient);
+  flex-shrink: 0;
+}
+
+@keyframes notification-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

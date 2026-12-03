@@ -74,24 +74,35 @@ export const updateEntry = async (
     mood?: string;
     date?: Date;
     reflection?: string;
+    collectionIds?: string[];
   }
 ) => {
-  const result = await prisma.journalEntry.updateMany({
+  const { collectionIds, ...entryData } = data;
+
+  const existingEntry = await prisma.journalEntry.findFirst({
     where: {
       id,
       userId,
     },
-    data,
   });
 
-  if (result.count === 0) {
+  if (!existingEntry) {
     throw new Error("RECORD_NOT_FOUND");
   }
 
-  return prisma.journalEntry.findFirst({
+  return prisma.journalEntry.update({
     where: {
       id,
-      userId,
+    },
+    data: {
+      ...entryData,
+      ...(collectionIds !== undefined && {
+        collections: {
+          set: collectionIds.map((collectionId) => ({
+            id: collectionId,
+          })),
+        },
+      }),
     },
     include: {
       collections: true,

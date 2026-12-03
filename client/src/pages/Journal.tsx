@@ -3,6 +3,16 @@ import { Search, Plus, Music2, CalendarDays, Trash2, Pencil, X, Eye } from "luci
 import { useNavigate, useLocation } from "react-router-dom";
 import type { JournalEntry } from "../types/JournalEntry";
 import { updateEntry, deleteEntry } from "../api/entryApi";
+import type { Collection } from "../types/Collection";
+
+const formatJournalDate = (date: string): string => {
+  return new Date(date).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+};
 
 const moodFilters = [
   "All",
@@ -18,12 +28,13 @@ const moodFilters = [
 
 type JournalProps = {
   entries: JournalEntry[];
+  collections: Collection[];
   onDeleteEntry: (id: string) => void;
   onUpdateEntry: (updatedEntry: JournalEntry) => void;
   isDataLoading: boolean;
 };
 
-function Journal({ entries, onDeleteEntry, onUpdateEntry, isDataLoading }: JournalProps) {
+function Journal({ entries, collections, onDeleteEntry, onUpdateEntry, isDataLoading }: JournalProps) {
   const navigate = useNavigate();
   const location = useLocation();
   const [search, setSearch] = useState("");
@@ -134,7 +145,7 @@ function Journal({ entries, onDeleteEntry, onUpdateEntry, isDataLoading }: Journ
               <div className="journal-card-content">
                 <span className="journal-date">
                   <CalendarDays size={13} />
-                  {entry.date}
+                  {formatJournalDate(entry.date)}
                 </span>
 
                 <h3>{entry.title}</h3>
@@ -238,6 +249,10 @@ function Journal({ entries, onDeleteEntry, onUpdateEntry, isDataLoading }: Journ
                     mood: editingEntry.mood,
                     date: editingEntry.date,
                     reflection: editingEntry.reflection.trim(),
+                    collectionIds:
+                      editingEntry.collectionIds ??
+                      editingEntry.collections?.map((collection) => collection.id) ??
+                      [],
                   });
 
                   onUpdateEntry(updatedEntry);
@@ -253,6 +268,46 @@ function Journal({ entries, onDeleteEntry, onUpdateEntry, isDataLoading }: Journ
                 }
               }}
             >
+            
+              <label>Collections</label>
+
+                {collections.length > 0 ? (
+                  <div className="collection-options">
+                    {collections.map((collection) => (
+                      <label key={collection.id} className="collection-option">
+                        <input
+                          type="checkbox"
+                          checked={(
+                            editingEntry.collectionIds ??
+                            editingEntry.collections?.map((item) => item.id) ??
+                            []
+                          ).includes(collection.id)}
+                          onChange={(e) => {
+                            const currentIds =
+                              editingEntry.collectionIds ??
+                              editingEntry.collections?.map((item) => item.id) ??
+                              [];
+
+                            const updatedIds = e.target.checked
+                              ? [...currentIds, collection.id]
+                              : currentIds.filter((id) => id !== collection.id);
+
+                            setEditingEntry({
+                              ...editingEntry,
+                              collectionIds: updatedIds,
+                            });
+                          }}
+                        />
+                        <span>{collection.name}</span>
+                      </label>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="collection-hint">
+                    You haven't created any collections yet.
+                  </p>
+                )}
+
               <label>Reflection</label>
               <textarea
                 value={editingEntry.reflection}
@@ -294,7 +349,7 @@ function Journal({ entries, onDeleteEntry, onUpdateEntry, isDataLoading }: Journ
               <label>Memory Date</label>
               <input
                 type="date"
-                value={editingEntry.date}
+                value={editingEntry.date.slice(0, 10)}
                 onChange={(e) =>
                   setEditingEntry({
                     ...editingEntry,
@@ -359,12 +414,26 @@ function Journal({ entries, onDeleteEntry, onUpdateEntry, isDataLoading }: Journ
               <div className="view-modal-meta">
                 <span>
                   <CalendarDays size={15} />
-                  {viewingEntry.date}
+                  {formatJournalDate(viewingEntry.date)}
                 </span>
 
                 <span className="view-modal-mood">
                   {viewingEntry.mood}
                 </span>
+              </div>
+
+              <div className="view-modal-collections">
+                <label>COLLECTIONS</label>
+
+                {viewingEntry.collections && viewingEntry.collections.length > 0 ? (
+                  <div className="view-modal-collection-list">
+                    {viewingEntry.collections.map((collection) => (
+                      <span key={collection.id}>{collection.name}</span>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="no-collections">No collection assigned</p>
+                )}
               </div>
 
               <div className="view-modal-reflection">

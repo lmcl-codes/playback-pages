@@ -245,6 +245,9 @@ export const editEntry = async (req: AuthenticatedRequest, res: Response) => {
       ...(req.body.reflection !== undefined && {
         reflection: req.body.reflection,
       }),
+      ...(req.body.collectionIds !== undefined && {
+        collectionIds: req.body.collectionIds,
+      }),
     });
 
     res.status(200).json(entry);

@@ -4,13 +4,19 @@ import { useNavigate } from "react-router-dom";
 import type { JournalEntry } from "../types/JournalEntry";
 import type { Collection } from "../types/Collection";
 
+type UserProfile = {
+  displayName: string;
+  bio: string;
+};
+
 type DashboardProps = {
   entries: JournalEntry[];
   collections: Collection[];
   isDataLoading: boolean;
+  profile: UserProfile;
 };
 
-function Dashboard({ entries, collections, isDataLoading }: DashboardProps) {
+function Dashboard({ entries, collections, isDataLoading, profile }: DashboardProps) {
   const navigate = useNavigate();
   const currentHour = new Date().getHours();
   const greeting =
@@ -24,7 +30,10 @@ function Dashboard({ entries, collections, isDataLoading }: DashboardProps) {
     <main className="dashboard">
       <header className="page-header">
         <div>
-          <h2>{greeting}</h2>
+          <h2>
+            {greeting.replace("!", `, ${profile.displayName || "Music Lover"}!`)}
+          </h2>
+          <p className="dashboard-bio">{profile.bio}</p>
         </div>
 
         <button

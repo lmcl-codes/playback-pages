@@ -592,3 +592,66 @@
   width: 0 !important;
   height: 0 !important;
 }
+
+/* VIEW MODAL COLLECTIONS */
+
+.view-modal-collections {
+  width: 100%;
+  margin-bottom: 20px;
+  align-self: stretch;
+}
+
+.view-modal-collections > label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--color-muted);
+  margin-bottom: 10px;
+}
+
+.view-modal-collection-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.view-modal-collection-list span {
+  padding: 6px 12px;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  font-size: 12px;
+  color: var(--color-orient);
+}
+
+.no-collections {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+/* EDIT MODAL COLLECTION OVERRIDES */
+
+.edit-modal .collection-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.edit-modal .collection-option {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  white-space: nowrap;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.edit-modal .collection-option input {
+  width: auto;
+  margin: 0;
+}

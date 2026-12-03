@@ -13,8 +13,12 @@
 ========================= */
 
 .sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
   width: 260px;
-  min-height: 100vh;
+  height: 100vh;
+  overflow-y: auto;
   background-color: var(--color-surface);
   border-right: 1px solid var(--color-border);
   padding: 36px 24px;
@@ -135,6 +139,7 @@
   flex: 1;
   min-width: 0;
   padding: 45px 55px;
+  margin-left: 260px;
 }
 
 .dashboard {
@@ -161,6 +166,12 @@
   font-size: 13px;
   color: var(--color-muted);
   margin-top: 5px;
+}
+
+.dashboard-bio {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--color-muted);
 }
 
 .primary-button {
@@ -250,8 +261,13 @@
   }
 
   .sidebar {
+    position: relative;
+    top: auto;
+    left: auto;
     width: 100%;
+    height: auto;
     min-height: auto;
+    overflow-y: visible;
     padding: 15px 20px;
     border-right: none;
     border-bottom: 1px solid var(--color-border);
@@ -294,15 +310,15 @@
   }
 
   .sidebar-menu {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  padding-top: 0;
-  transition:
-    grid-template-rows 0.3s ease,
-    opacity 0.25s ease,
-    padding-top 0.3s ease;
-}
+    display: grid;
+    grid-template-rows: 0fr 0fr;
+    opacity: 0;
+    padding-top: 0;
+    transition:
+      grid-template-rows 0.3s ease,
+      opacity 0.25s ease,
+      padding-top 0.3s ease;
+  }
 
 .sidebar-menu > * {
   overflow: hidden;
@@ -310,7 +326,7 @@
 }
 
 .sidebar.menu-open .sidebar-menu {
-  grid-template-rows: 1fr;
+  grid-template-rows: 1fr 1fr;
   opacity: 1;
   padding-top: 15px;
 }
@@ -343,6 +359,7 @@
   }
 
   .main-content {
+    margin-left: 0;
     padding: 30px 20px;
   }
 
@@ -490,6 +507,40 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.recent-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 40px 20px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-muted);
+}
+
+.recent-empty > svg {
+  color: var(--color-orient);
+}
+
+.recent-empty h4 {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.recent-empty p {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.recent-empty .view-all {
+  margin-top: 5px;
 }
 
 .recent-card {
