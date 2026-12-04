@@ -12,7 +12,7 @@
 .insights-section-heading h3 {
   font-family: var(--font-heading);
   font-size: 18px;
-  font-weight: 400;
+  font-weight: 600;
   color: var(--color-text);
   margin-bottom: 8px;
 }
@@ -86,6 +86,7 @@
   display: block;
   font-size: 15px;
   color: var(--color-text-light);
+  font-weight: 500;
 }
 
 .insight-stat-info h3 {

@@ -54,6 +54,7 @@
   line-height: 1.25;
   color: var(--color-orient);
   margin: 14px 0 10px;
+  font-weight: 900;
 }
 
 .sidebar-brand p {
@@ -158,7 +159,7 @@
 .page-header h2 {
   font-family: var(--font-heading);
   font-size: 30px;
-  font-weight: 400;
+  font-weight: 600;
   margin-top: 10px;
 }
 
@@ -222,7 +223,7 @@
 .welcome-section h3 {
   font-family: var(--font-heading);
   font-size: 34px;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-tabasco);
   margin: 15px 0 10px;
 }
@@ -456,6 +457,7 @@
   font-size: 15px;
   color: var(--color-text-light);
   font-family: var(--font-heading);
+  font-weight: 500;
 }
 
 .stat-info h3 {
@@ -486,7 +488,7 @@
 .section-heading h3 {
   font-family: var(--font-heading);
   font-size: 19px;
-  font-weight: 400;
+  font-weight: 600;
   margin-top: 7px;
 }
 
