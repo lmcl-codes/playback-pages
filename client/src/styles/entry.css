@@ -12,13 +12,13 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--color-muted);
+  color: var(--color-orient);
   font-size: 12px;
   margin-bottom: 35px;
 }
 
 .back-link:hover {
-  color: var(--color-orient);
+  color: var(--color-trinidad);
 }
 
 .new-entry-header {
@@ -28,7 +28,7 @@
 .new-entry-header h2 {
   font-family: var(--font-heading);
   font-size: 30px;
-  font-weight: 400;
+  font-weight: 600;
   margin-top: 10px;
 }
 

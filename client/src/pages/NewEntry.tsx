@@ -7,6 +7,7 @@ import type { JournalEntry } from "../types/JournalEntry";
 import { useNavigate } from "react-router-dom";
 import type { Collection } from "../types/Collection";
 import { createEntry } from "../api/entryApi";
+import { Link } from "react-router-dom";
 
 const moods = [
   "Happy",
@@ -125,10 +126,10 @@ function NewEntry({ setEntries, collections }: NewEntryProps) {
 
   return (
     <main className="new-entry-page">
-      <a href="#" className="back-link">
+      <Link to="/" className="back-link">
         <ArrowLeft size={16} />
         Back to Dashboard
-      </a>
+      </Link>
 
       <header className="new-entry-header">
         <h2>Write a new entry</h2>
