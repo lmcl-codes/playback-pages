@@ -21,6 +21,8 @@ import { getEntries } from "./api/entryApi";
 import { getCollections } from "./api/collectionApi";
 import { useAuth } from "./context/AuthContext";
 
+import ScrollToTop from "./components/layout/ScrollToTop";
+
 import "./styles/layout.css";
 import "./styles/entry.css";
 import "./styles/journal.css";
@@ -136,6 +138,7 @@ function App() {
 
   return (
     <BrowserRouter>
+    <ScrollToTop/>
       <Routes>
         <Route
           path="/login"
