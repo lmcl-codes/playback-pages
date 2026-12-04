@@ -262,8 +262,9 @@
   }
 
   .sidebar {
-    position: relative;
-    top: auto;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
     left: auto;
     width: 100%;
     height: auto;
