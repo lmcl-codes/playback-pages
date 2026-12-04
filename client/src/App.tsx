@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 import Sidebar from "./components/layout/Sidebar";
@@ -30,8 +30,22 @@ type UserProfile = {
   bio: string;
 };
 
+function PublicRoute({ children }: { children: React.ReactNode }) {
+  const { isAuthenticated, isLoading } = useAuth();
+
+  if (isLoading) {
+    return <div>Checking your session...</div>;
+  }
+
+  if (isAuthenticated) {
+    return <Navigate to="/" replace />;
+  }
+
+  return children;
+}
+
 function App() {
-  const { isAuthenticated, user } = useAuth();
+  const { isAuthenticated, isLoading, user } = useAuth();
 
   const [theme, setTheme] = useState(
     () => localStorage.getItem("playback-pages-theme") || "light"
@@ -123,8 +137,47 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
+        <Route
+          path="/login"
+          element={
+            <PublicRoute>
+              <Login />
+            </PublicRoute>
+          }
+        />
+
+        <Route
+          path="/register"
+          element={
+            <PublicRoute>
+              <Register />
+            </PublicRoute>
+          }
+        />
+
+        <Route
+          path="/"
+          element={
+            isLoading ? (
+              <div>Checking your session...</div>
+            ) : isAuthenticated ? (
+              <div className="app-layout">
+                <Sidebar />
+
+                <div className="main-content">
+                  <Dashboard
+                    entries={entries}
+                    collections={collections}
+                    isDataLoading={isDataLoading}
+                    profile={profile}
+                  />
+                </div>
+              </div>
+            ) : (
+              <Login />
+            )
+          }
+        />
 
         <Route element={<ProtectedRoute />}>
           <Route
@@ -135,18 +188,6 @@ function App() {
 
                 <div className="main-content">
                   <Routes>
-                    <Route
-                      path="/"
-                      element={
-                        <Dashboard
-                          entries={entries}
-                          collections={collections}
-                          isDataLoading={isDataLoading}
-                          profile={profile}
-                        />
-                      }
-                    />
-
                     <Route
                       path="/journal"
                       element={
