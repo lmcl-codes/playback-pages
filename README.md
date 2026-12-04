@@ -230,7 +230,7 @@ Playback Pages features a nostalgic, editorial-inspired visual style that draws 
 | Background | `#F8F6F1` |
 
 **Typography**
-- Special Gothic Expanded One — Headings and branding
+- Unbounded — Headings and branding
 - Work Sans — Body text and interface elements
 
 ## 📸 Screenshots
