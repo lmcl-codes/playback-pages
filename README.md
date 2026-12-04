@@ -1,93 +1,117 @@
-# Playback Pages
+# 🎧 Playback Pages
 
 **Your soundtrack, one page at a time.**
 
-Playback Pages is a personal music journaling application that lets users document songs, capture memories, organize music collections, and reflect on the moments connected to their favorite tracks.
+Playback Pages is a personal music journal where users can document the songs that become part of their lives. Search for music, create journal entries, organize songs into collections, and reflect on your listening experiences through personal insights.
 
-Inspired by the connection between music and personal memories, Playback Pages provides a space to turn everyday listening experiences into a collection of meaningful stories.
+🌐 **Live Website:** https://playback-pages.vercel.app
+
+---
 
 ## ✨ Features
 
-### Music Journal
-- Create, view, edit, and delete journal entries.
-- Search for songs using the Spotify Web API.
-- View song titles, artists, albums, and album artwork.
-- Record moods, dates, and personal reflections.
-- Organize journal entries into music collections.
-
-### Music Collections
-- Create and manage personalized music collections.
-- Add or remove journal entries from collections.
-- Edit collection names and descriptions.
-- View the songs associated with each collection.
-
-### Insights
-- View journal statistics and listening-related insights.
-- Explore favorite moods and top artists.
-- Track journal activity through a timeline.
-- View collection and song statistics.
-
-### User Authentication
-- Register and log in using an email address and password.
-- Secure password hashing with bcrypt.
-- JWT-based authentication.
-- Protected API endpoints.
-- User-specific journal entries and collections.
-- Account-level data isolation.
-
-### Personalization
-- Light and dark themes.
-- Customizable profile settings.
-- Responsive interface for different screen sizes.
+- **User Authentication** – Register and log in securely using password hashing and JWT-based authentication.
+- **Music Search** – Search for songs using the Spotify Web API.
+- **Personal Music Journal** – Create, view, edit, and delete journal entries.
+- **Collections** – Organize journal entries into personalized music collections.
+- **Insights Dashboard** – View statistics and insights about your music journal.
+- **Personalization** – Customize profile information and application appearance.
+- **Responsive Design** – Access the application across desktop, tablet, and mobile devices.
+- **Data Isolation** – Each user has access only to their own journal entries and collections.
 
 ## 🛠️ Tech Stack
 
-| Category | Technologies |
-|---|---|
-| Frontend | React, TypeScript, Vite |
-| Styling | CSS |
-| Routing | React Router |
-| Icons | Lucide React |
-| Backend | Node.js, Express.js, TypeScript |
-| Database | PostgreSQL |
-| ORM | Prisma |
-| Authentication | JSON Web Tokens (JWT), bcryptjs |
-| Music Data | Spotify Web API |
-| Development Tools | Git, GitHub, Thunder Client |
+### Frontend
+- React
+- TypeScript
+- Vite
+- React Router
+- CSS
+
+### Backend
+- Node.js
+- Express.js
+- TypeScript
+- Prisma ORM
+- JWT Authentication
+- bcrypt
+
+### Database & External API
+- PostgreSQL
+- Neon PostgreSQL
+- Spotify Web API
+
+### Deployment & Tools
+- Git and GitHub
+- Vercel – Frontend hosting
+- Render – Backend hosting
+- Neon – Database hosting
+
+## 🏗️ Architecture
+
+Playback Pages uses a client-server architecture.
+
+1. The React frontend handles the user interface and interactions.
+2. The Express backend provides REST API endpoints and handles application logic.
+3. Prisma ORM manages database operations with PostgreSQL.
+4. JWT authentication protects user-specific resources.
+5. The Spotify Web API provides music search functionality.
+
+```text
+                 ┌──────────────────────┐
+                 │       User           │
+                 └──────────┬───────────┘
+                            │
+                            ▼
+                 ┌──────────────────────┐
+                 │   React + Vite       │
+                 │   Frontend           │
+                 │   (Vercel)           │
+                 └──────────┬───────────┘
+                            │ REST API
+                            ▼
+                 ┌──────────────────────┐
+                 │   Express + Node.js  │
+                 │   Backend (Render)  │
+                 └───────┬──────────────┘
+                         │
+                ┌────────┴─────────┐
+                ▼                  ▼
+       ┌────────────────┐  ┌────────────────┐
+       │ PostgreSQL     │  │ Spotify Web API│
+       │ (Neon)         │  │ Music Search   │
+       └────────────────┘  └────────────────┘
+```
 
 ## 📁 Project Structure
 
 ```text
 playback-pages/
 │
-├── client/
+├── client/                 # React frontend
 │   ├── public/
-│   └── src/
-│       ├── api/
-│       ├── components/
-│       ├── pages/
-│       ├── types/
-│       ├── App.tsx
-│       └── main.tsx
+│   ├── src/
+│   ├── package.json
+│   └── vite.config.ts
 │
-├── server/
-│   ├── prisma/
-│   │   ├── migrations/
-│   │   └── schema.prisma
+├── server/                 # Express backend
+│   ├── prisma/             # Database schema and migrations
 │   ├── src/
 │   │   ├── config/
 │   │   ├── controllers/
-│   │   ├── generated/
 │   │   ├── middleware/
 │   │   ├── routes/
 │   │   ├── services/
 │   │   └── server.ts
-│   └── .env
+│   ├── package.json
+│   └── prisma.config.ts
 │
 └── README.md
 ```
 
 ## 🚀 Getting Started
+
+Follow these instructions to run Playback Pages locally.
 
 ### Prerequisites
 
@@ -98,7 +122,7 @@ Make sure you have the following installed:
 - PostgreSQL
 - Git
 
-A Spotify Developer application is also required for Spotify song search functionality.
+You will also need Spotify Developer credentials to enable music search.
 
 ### 1. Clone the Repository
 
@@ -114,47 +138,24 @@ Navigate to the server directory:
 
 ```bash
 cd server
-```
-
-Install dependencies:
-
-```bash
 npm install
 ```
 
-Create a `.env` file inside the `server` directory:
+Create a `.env` file inside the `server/` directory and configure the required environment variables.
 
 ```env
 DATABASE_URL="your_postgresql_connection_string"
-JWT_SECRET="your_secure_random_secret"
-
+DIRECT_URL="your_direct_postgresql_connection_string"
+JWT_SECRET="your_jwt_secret"
 SPOTIFY_CLIENT_ID="your_spotify_client_id"
 SPOTIFY_CLIENT_SECRET="your_spotify_client_secret"
+CLIENT_URL="http://localhost:5173"
 ```
 
-Replace the placeholder values with your own credentials. Never commit your `.env` file or expose your API secrets.
-
-### Spotify API Setup
-
-To enable Spotify song search, you'll need your own Spotify Developer application.
-
-1. Visit the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard).
-2. Log in using your Spotify account.
-3. Create a new application.
-4. Copy your application's Client ID and Client Secret.
-5. Add these credentials to your `server/.env` file.
-
-Each developer should use their own Spotify API credentials. Do not share or commit your Client Secret.
-
-Run database migrations:
+Configure your PostgreSQL database and run the migrations:
 
 ```bash
 npx prisma migrate dev
-```
-
-Generate the Prisma Client:
-
-```bash
 npx prisma generate
 ```
 
@@ -164,7 +165,7 @@ Start the backend development server:
 npm run dev
 ```
 
-The backend runs at:
+The backend should run at:
 
 `http://localhost:5000`
 
@@ -174,12 +175,13 @@ Open another terminal and navigate to the client directory:
 
 ```bash
 cd client
+npm install
 ```
 
-Install dependencies:
+Create a `.env` file inside the `client/` directory:
 
-```bash
-npm install
+```env
+VITE_API_URL="http://localhost:5000/api"
 ```
 
 Start the frontend development server:
@@ -188,78 +190,70 @@ Start the frontend development server:
 npm run dev
 ```
 
-The frontend runs at:
+The frontend should run at:
 
 `http://localhost:5173`
 
-## 🔌 API Overview
+## 🔐 Environment Variables
 
-The backend provides REST API endpoints for managing users, journal entries, collections, and Spotify song searches.
+The application requires environment variables for database access, authentication, Spotify integration, and frontend-backend communication.
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/auth/register` | Register a new account |
-| POST | `/api/auth/login` | Authenticate a user |
-| GET | `/api/entries` | Retrieve authenticated user's entries |
-| GET | `/api/entries/:id` | Retrieve a specific entry |
-| POST | `/api/entries` | Create a journal entry |
-| PUT | `/api/entries/:id` | Update a journal entry |
-| DELETE | `/api/entries/:id` | Delete a journal entry |
-| GET | `/api/collections` | Retrieve authenticated user's collections |
-| GET | `/api/collections/:id` | Retrieve a specific collection |
-| POST | `/api/collections` | Create a collection |
-| PUT | `/api/collections/:id` | Update a collection |
-| DELETE | `/api/collections/:id` | Delete a collection |
-| GET | `/api/spotify/search` | Search for Spotify tracks |
-
-**Note:** Journal entry and collection endpoints require a valid JWT Bearer Token.
-
-## 🎨 Design
-
-Playback Pages features a nostalgic, editorial-inspired visual style that draws inspiration from music journals and scrapbook layouts.
-
-**Color Palette**
-
-| Color | Hex Code |
+| Variable | Description |
 |---|---|
-| Orient | `#026884` |
-| Sisal | `#D9CCBA` |
-| Breaker Bay | `#5FA0A6` |
-| Trinidad | `#E1440A` |
-| Tabasco | `#9B2F15` |
-| Background | `#F8F6F1` |
+| `DATABASE_URL` | PostgreSQL pooled connection string |
+| `DIRECT_URL` | Direct PostgreSQL connection string for Prisma migrations |
+| `JWT_SECRET` | Secret used to sign authentication tokens |
+| `SPOTIFY_CLIENT_ID` | Spotify Developer application client ID |
+| `SPOTIFY_CLIENT_SECRET` | Spotify Developer application client secret |
+| `CLIENT_URL` | Allowed frontend origin for CORS |
+| `VITE_API_URL` | Backend API base URL used by the frontend |
 
-**Typography**
-- Unbounded — Headings and branding
-- Work Sans — Body text and interface elements
+**Important:** Never commit `.env` files, database credentials, JWT secrets, or Spotify client secrets to GitHub.
 
-## 📸 Screenshots
+## 🌍 Deployment
 
-*Screenshots coming soon.*
+Playback Pages is deployed using the following services:
 
-<!-- Add application screenshots here. -->
+| Component | Platform | URL |
+|---|---|---|
+| Frontend | Vercel | https://playback-pages.vercel.app |
+| Backend | Render | https://playback-pages.onrender.com |
+| Database | Neon | PostgreSQL |
 
-## 🗺️ Development Roadmap
+### Production Configuration
 
-- [x] Frontend interface and navigation
-- [x] Journal entry management
-- [x] Music collections
-- [x] Insights dashboard
-- [x] Theme and profile settings
-- [x] Backend REST API
-- [x] PostgreSQL database integration
-- [x] Frontend and backend API integration
-- [x] Spotify Web API integration
-- [x] JWT authentication and user data isolation
-- [ ] Frontend authentication integration
-- [ ] Error handling and validation improvements
-- [ ] Comprehensive testing and UI/UX refinement
-- [ ] Application deployment
+The frontend uses the following environment variable in Vercel:
 
-## 👩‍💻 Author
+```env
+VITE_API_URL=https://playback-pages.onrender.com/api
+```
 
-**Lorenze Mari**
+The backend uses the following environment variables in Render:
+
+- `DATABASE_URL`
+- `DIRECT_URL`
+- `JWT_SECRET`
+- `SPOTIFY_CLIENT_ID`
+- `SPOTIFY_CLIENT_SECRET`
+- `CLIENT_URL`
+- `NODE_ENV`
+
+Database migrations are deployed using:
+
+```bash
+npx prisma migrate deploy
+```
+
+**Note:** The backend currently uses Render's free instance, which may spin down after inactivity. The first request after an idle period may take longer to respond.
+
+## 🎵 About the Project
+
+Playback Pages was developed as a full-stack web development project to explore frontend development, backend architecture, database management, authentication, and third-party API integration.
+
+The project focuses on creating a personal space where music becomes more than something to listen to—it becomes something to remember.
+
+**Your soundtrack, one page at a time.** ❤️
 
 ---
 
-*Playback Pages — Your soundtrack, one page at a time.*
+*Developed by [Lorenze Mari](https://github.com/lmcl-codes).*
