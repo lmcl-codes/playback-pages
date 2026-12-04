@@ -397,6 +397,10 @@
   color: #ffffff;
 }
 
+[data-theme="dark"] .auth-feature-card p {
+  color: white;
+}
+
 .auth-page.register-page .auth-decoration {
   color: var(--color-sisal);
 }
