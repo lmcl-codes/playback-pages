@@ -6,6 +6,10 @@ Playback Pages is a personal music journal where users can document the songs th
 
 🌐 **Live Website:** https://playback-pages.vercel.app
 
+<img width="3840" height="2160" alt="PLAYBACK_PAGES_1" src="https://github.com/user-attachments/assets/316583b4-4ec5-4918-8e5c-59c8933b1b40" />
+<img width="3840" height="2160" alt="PLAYBACK_PAGES_2" src="https://github.com/user-attachments/assets/737664d3-3cb3-4aa8-a6a2-4de0cf2f17e3" />
+<img width="3840" height="2160" alt="PLAYBACK_PAGES_3" src="https://github.com/user-attachments/assets/b0803aa9-29f6-42f0-af48-6f0bd39323b9" />
+
 ---
 
 ## ✨ Features
