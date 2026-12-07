@@ -324,3 +324,7 @@
     transform: translateY(0);
   }
 }
+
+.settings-save-error {
+  color: #9b2f15;
+}

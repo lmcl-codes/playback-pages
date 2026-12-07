@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { UserRound, Save, Palette, Sun, Moon, Download,Database, Info, CheckCircle } from "lucide-react";
 import type { JournalEntry } from "../types/JournalEntry";
 import type { Collection } from "../types/Collection";
-import { useAuth } from "../context/AuthContext";
+import { updateProfile } from "../api/profileApi";
 
 type UserProfile = {
   displayName: string;
@@ -26,33 +26,53 @@ function Settings({ entries, collections, theme, setTheme, profile, setProfile, 
   const [displayName, setDisplayName] = useState(profile.displayName);
   const [bio, setBio] = useState(profile.bio);
   const [showSaveMessage, setShowSaveMessage] = useState(false);
-  const { user } = useAuth();
+  const [isSavingProfile, setIsSavingProfile] = useState(false);
+  const [saveError, setSaveError] = useState("");
 
-  const handleSaveProfile = () => {
-    const updatedProfile = { displayName, bio };
+  useEffect(() => {
+    setDisplayName(profile.displayName);
+    setBio(profile.bio);
+  }, [profile.displayName, profile.bio]);
 
-    setProfile(updatedProfile);
+  const handleSaveProfile = async () => {
+    setIsSavingProfile(true);
+    setSaveError("");
+    setShowSaveMessage(false);
 
-    if (user) {
-      localStorage.setItem(
-        `playback-pages-profile-${user.id}`,
-        JSON.stringify(updatedProfile)
+    try {
+      const savedProfile = await updateProfile({
+        displayName,
+        bio,
+      });
+
+      const updatedProfile = {
+        displayName: savedProfile.displayName ?? "",
+        bio: savedProfile.bio ?? "",
+      };
+
+      setProfile(updatedProfile);
+      setShowSaveMessage(true);
+
+      setTimeout(() => {
+        setShowSaveMessage(false);
+      }, 3000);
+    } catch (error) {
+      console.error("Failed to save profile:", error);
+
+      setSaveError(
+        error instanceof Error
+          ? error.message
+          : "Unable to save profile changes."
       );
+    } finally {
+      setIsSavingProfile(false);
     }
-
-    setShowSaveMessage(true);
-
-    setTimeout(() => {
-      setShowSaveMessage(false);
-    }, 3000);
   };
 
   const handleExportData = () => {
   const backupData = {
     exportedAt: new Date().toISOString(),
-    profile: JSON.parse(
-      localStorage.getItem("playback-pages-profile") || "{}"
-    ),
+    profile: profile,
     entries,
     collections,
   };
@@ -77,6 +97,12 @@ function Settings({ entries, collections, theme, setTheme, profile, setProfile, 
         <div className="settings-save-notification">
           <CheckCircle size={18} />
           <span>Profile updated successfully!</span>
+        </div>
+      )}
+      {saveError && (
+        <div className="settings-save-notification settings-save-error">
+          <Info size={18} />
+          <span>{saveError}</span>
         </div>
       )}
       <header className="page-header">
@@ -125,9 +151,10 @@ function Settings({ entries, collections, theme, setTheme, profile, setProfile, 
             <button
               className="settings-save-button"
               onClick={handleSaveProfile}
+              disabled={isSavingProfile}
             >
               <Save size={16} />
-              Save Changes
+              {isSavingProfile ? "Saving..." : "Save Changes"}
             </button>
           </div>
         </div>

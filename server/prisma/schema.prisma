@@ -37,11 +37,13 @@ model Collection {
 }
 
 model User {
-  id            String          @id @default(cuid())
-  email         String          @unique
-  password      String
-  createdAt     DateTime        @default(now())
-  updatedAt     DateTime        @updatedAt
+  id          String   @id @default(cuid())
+  email       String   @unique
+  password    String
+  displayName String?
+  bio         String?  @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   journalEntries JournalEntry[]
   collections    Collection[]

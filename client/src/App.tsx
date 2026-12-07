@@ -20,6 +20,7 @@ import type { Collection } from "./types/Collection";
 import { getEntries } from "./api/entryApi";
 import { getCollections } from "./api/collectionApi";
 import { useAuth } from "./context/AuthContext";
+import { getProfile } from "./api/profileApi";
 
 import ScrollToTop from "./components/layout/ScrollToTop";
 
@@ -61,28 +62,39 @@ function App() {
   const [profile, setProfile] = useState<UserProfile>(defaultProfile);
 
   useEffect(() => {
-    if (!user) {
+    if (!isAuthenticated || !user) {
       setProfile(defaultProfile);
       return;
     }
 
-    const savedProfile = localStorage.getItem(
-      `playback-pages-profile-${user.id}`
-    );
+    let isActive = true;
 
-    if (savedProfile) {
+    const loadProfile = async () => {
       try {
-        setProfile({
-          ...defaultProfile,
-          ...JSON.parse(savedProfile),
-        });
-      } catch {
-        setProfile(defaultProfile);
+        const profileData = await getProfile();
+
+        if (isActive) {
+          setProfile({
+            displayName:
+              profileData.displayName ?? defaultProfile.displayName,
+            bio: profileData.bio ?? defaultProfile.bio,
+          });
+        }
+      } catch (error) {
+        console.error("Failed to load profile:", error);
+
+        if (isActive) {
+          setProfile(defaultProfile);
+        }
       }
-    } else {
-      setProfile(defaultProfile);
-    }
-  }, [user?.id]);
+    };
+
+    loadProfile();
+
+    return () => {
+      isActive = false;
+    };
+  }, [isAuthenticated, user?.id]);
 
   const [entries, setEntries] = useState<JournalEntry[]>([]);
   const [collections, setCollections] = useState<Collection[]>([]);
